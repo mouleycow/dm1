@@ -1963,18 +1963,47 @@ int main() {
         showToast("🔄 Đã đặt lại toàn bộ tiến độ học tập!");
     }
 
-    // =========================================================================
-    // KHỞI CHẠY ỨNG DỤNG
-    // =========================================================================
-   window.onload = function() {
-        loadState();
-        if (window.CH3_DATA) Object.assign(CH3_DATA, window.CH3_DATA);
-        if (window.CH4_DATA) Object.assign(CH4_DATA, window.CH4_DATA);
-        if (window.CH5_DATA) Object.assign(CH5_DATA, window.CH5_DATA);
-        updateGlobalStats();
-        selectChapter(appState.currentChapter || 1);
-        switchSubTab(appState.currentSubTab || 'theory');
-    };
+// =========================================================================
+// KHỞI CHẠY ỨNG DỤNG & ĐỒNG BỘ FIREBASE VĨNH VIỄN
+// =========================================================================
+const FB_URL = "https://dm1-sync-1bf9f-default-rtdb.firebaseio.com/progress.json";
+
+function pushToFirebase() {
+    fetch(FB_URL, {
+        method: "PUT",
+        body: JSON.stringify(appState)
+    }).catch(() => {});
+}
+
+// Tự động đẩy lên Firebase mỗi khi trình duyệt lưu tiến độ mới
+const _origSetItem = localStorage.setItem.bind(localStorage);
+localStorage.setItem = function(k, v) {
+    _origSetItem(k, v);
+    if (typeof STORAGE_KEY !== "undefined" && k === STORAGE_KEY) {
+        pushToFirebase();
+    }
+};
+
+window.onload = async function() {
+    loadState();
+    if (window.CH3_DATA) Object.assign(CH3_DATA, window.CH3_DATA);
+    if (window.CH4_DATA) Object.assign(CH4_DATA, window.CH4_DATA);
+    if (window.CH5_DATA) Object.assign(CH5_DATA, window.CH5_DATA);
+
+    // Kéo tiến độ mới nhất từ Firebase về máy hiện tại khi mở web
+    try {
+        const res = await fetch(FB_URL);
+        const cloudData = await res.json();
+        if (cloudData && typeof cloudData === "object") {
+            appState = Object.assign(appState, cloudData);
+            _origSetItem(STORAGE_KEY, JSON.stringify(appState));
+        }
+    } catch (e) {}
+
+    updateGlobalStats();
+    selectChapter(appState.currentChapter || 1);
+    switchSubTab(appState.currentSubTab || 'theory');
+};
 </script>
 <script src="ch3_data.js"></script>
 <script src="ch4_ch5_data.js"></script>
