@@ -1968,6 +1968,9 @@ int main() {
     // =========================================================================
    window.onload = function() {
         loadState();
+        if (window.CH3_DATA) Object.assign(CH3_DATA, window.CH3_DATA);
+        if (window.CH4_DATA) Object.assign(CH4_DATA, window.CH4_DATA);
+        if (window.CH5_DATA) Object.assign(CH5_DATA, window.CH5_DATA);
         updateGlobalStats();
         selectChapter(appState.currentChapter || 1);
         switchSubTab(appState.currentSubTab || 'theory');
