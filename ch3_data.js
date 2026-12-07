@@ -1,4 +1,4 @@
-const CH3_DATA = {
+CH3_DATA = {
     id: 3,
     day: 2,
     title: "Chương 3 — Thuật toán Sinh & Quay lui (9 bài)",
