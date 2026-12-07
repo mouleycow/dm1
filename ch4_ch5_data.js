@@ -1,4 +1,4 @@
-const CH4_DATA = {
+window.CH4_DATA = {
     id: 4,
     day: 3,
     title: "Chương 4 — Bài toán Tối ưu & Thuật toán Nhánh cận (6 bài)",
@@ -799,7 +799,7 @@ int main() {
     ]
 };
 
-const CH5_DATA = {
+window.CH5_DATA = {
     id: 5,
     day: 3,
     title: "Chương 5 — Tổng hợp & Chọn cấu hình nâng cao (4 bài)",
