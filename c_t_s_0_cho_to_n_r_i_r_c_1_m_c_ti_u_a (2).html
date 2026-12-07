@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Từ Số 0 Cho Toán Rời Rạc 1 — Mục Tiêu A+</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        code, pre { font-family: 'Fira Code', monospace; }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .math-formula { font-family: 'Times New Roman', serif; font-style: italic; }
+        .tab-active { border-bottom: 3px solid #dc2626; color: #dc2626; font-weight: 700; }
+        .ptit-gradient { background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- HEADER & PROGRESS DASHBOARD -->
+    <header class="ptit-gradient text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-white text-red-700 rounded-xl flex items-center justify-center font-extrabold text-xl shadow-md">
+                    A+
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg leading-tight">C++ Từ Số 0 Cho Toán Rời Rạc 1</h1>
+                    <p class="text-xs text-red-100">Lộ trình cấp tốc 3 ngày PTIT • Thi KTHP: 30 Trắc nghiệm + 3 Code</p>
+                </div>
+            </div>
+
+            <!-- Global Stats & Actions -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-5">
+                <div class="bg-red-900/50 px-3 py-1.5 rounded-lg border border-red-400/30 text-xs">
+                    <span class="text-red-200 block">Tiến độ 30 bài Code</span>
+                    <div class="flex items-center gap-2 mt-0.5">
+                        <div class="w-24 h-2 bg-red-950 rounded-full overflow-hidden">
+                            <div id="global-code-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <span id="global-code-text" class="font-bold text-amber-300">0/30 (0%)</span>
+                    </div>
+                </div>
+
+                <div class="bg-red-900/50 px-3 py-1.5 rounded-lg border border-red-400/30 text-xs">
+                    <span class="text-red-200 block">Trắc nghiệm đã đúng</span>
+                    <span id="global-quiz-text" class="font-bold text-emerald-300 text-sm">0 câu</span>
+                </div>
+
+                <button onclick="openMockExamModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 cursor-pointer">
+                    <span>⚡ Thi Thử Tổng Hợp</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN LAYOUT -->
+    <div class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- SIDEBAR: 3-DAY ROADMAP & POMODORO -->
+        <aside class="lg:col-span-3 space-y-5">
+            <!-- Pomodoro Timer Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="font-bold text-sm text-slate-700 flex items-center gap-1.5">⏱️ Đồng Hồ Tập Trung</h2>
+                    <span id="pomo-mode-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-700">Học 25p</span>
+                </div>
+                <div id="pomo-display" class="text-3xl font-extrabold text-center py-2 font-mono text-slate-800 tracking-wider">25:00</div>
+                <div class="grid grid-cols-3 gap-1.5 mt-2">
+                    <button onclick="startPomodoro()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2 rounded-lg transition cursor-pointer">Bắt đầu</button>
+                    <button onclick="pausePomodoro()" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold py-2 rounded-lg transition cursor-pointer">Tạm dừng</button>
+                    <button onclick="resetPomodoro()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold py-2 rounded-lg transition cursor-pointer">Đặt lại</button>
+                </div>
+                <div class="flex justify-center gap-2 mt-2 pt-2 border-t border-slate-100">
+                    <button onclick="setPomodoroMode('study')" class="text-xs text-red-600 hover:underline font-medium cursor-pointer">Phiên học (25p)</button>
+                    <span class="text-slate-300">|</span>
+                    <button onclick="setPomodoroMode('break')" class="text-xs text-teal-600 hover:underline font-medium cursor-pointer">Nghỉ ngắn (5p)</button>
+                </div>
+            </div>
+
+            <!-- 3-Day Curriculum Navigation -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="font-bold text-sm text-slate-800">📅 Lộ Trình 3 Ngày Về Đích</h2>
+                    <button onclick="resetAllProgress()" class="text-[11px] text-slate-400 hover:text-red-600 underline cursor-pointer">Reset tiến độ</button>
+                </div>
+
+                <!-- DAY 1 -->
+                <div class="border border-red-200 bg-red-50/40 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-red-700">Ngày 1: Nền Tảng & Đếm</span>
+                        <span class="text-[11px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full">Đầy đủ 100%</span>
+                    </div>
+                    <button onclick="selectChapter(1)" id="nav-ch-1" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between bg-red-600 text-white shadow-sm cursor-pointer">
+                        <span>Chương 1: C++ 0→1 & Tập hợp (5 bài)</span>
+                        <span id="badge-ch-1" class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded">0/5</span>
+                    </button>
+                    <button onclick="selectChapter(2)" id="nav-ch-2" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between bg-white hover:bg-red-50 text-slate-700 border border-slate-200 cursor-pointer">
+                        <span>Chương 2: Nguyên lý đếm & Bit (6 bài)</span>
+                        <span id="badge-ch-2" class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">0/6</span>
+                    </button>
+                </div>
+
+                <!-- DAY 2 -->
+                <div class="border border-slate-200 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Ngày 2: Sinh & Quay Lui</span>
+                        <span id="status-day-2" class="text-[11px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-full">Chờ nạp Bước 2</span>
+                    </div>
+                    <button onclick="selectChapter(3)" id="nav-ch-3" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 cursor-pointer">
+                        <span>Chương 3: Sinh & Quay lui (9 bài)</span>
+                        <span id="badge-ch-3" class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">0/9</span>
+                    </button>
+                </div>
+
+                <!-- DAY 3 -->
+                <div class="border border-slate-200 rounded-xl p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Ngày 3: Nhánh Cận & Tổng Hợp</span>
+                        <span id="status-day-3" class="text-[11px] bg-amber-100 text-amber-800 font-semibold px-2 py-0.5 rounded-full">Chờ nạp Bước 3</span>
+                    </div>
+                    <button onclick="selectChapter(4)" id="nav-ch-4" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 cursor-pointer">
+                        <span>Chương 4: Tối ưu & Nhánh cận (6 bài)</span>
+                        <span id="badge-ch-4" class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">0/6</span>
+                    </button>
+                    <button onclick="selectChapter(5)" id="nav-ch-5" class="w-full text-left p-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 cursor-pointer">
+                        <span>Chương 5: Chọn cấu hình (4 bài)</span>
+                        <span id="badge-ch-5" class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">0/4</span>
+                    </button>
+                </div>
+
+                <!-- Data Importer Button for Step 2 & 3 -->
+                <button onclick="openImportModal()" class="w-full py-2.5 px-3 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/60 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition cursor-pointer">
+                    📥 Nạp Dữ Liệu Chương 3, 4, 5 (JSON/JS)
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="lg:col-span-9 space-y-5">
+            <!-- Chapter Header Banner -->
+            <div id="chapter-header" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Chapter Sub-Tabs -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="flex border-b border-slate-200 bg-slate-50/70 px-4 overflow-x-auto">
+                    <button onclick="switchSubTab('theory')" id="tab-btn-theory" class="px-5 py-3.5 text-sm whitespace-nowrap tab-active transition cursor-pointer">
+                        📖 1. Lý Thuyết C++ Từ Số 0 & Toán Rời Rạc
+                    </button>
+                    <button onclick="switchSubTab('quiz')" id="tab-btn-quiz" class="px-5 py-3.5 text-sm whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                        🎯 2. Trắc Nghiệm Chương (<span id="tab-quiz-count">30</span> Câu)
+                    </button>
+                    <button onclick="switchSubTab('problems')" id="tab-btn-problems" class="px-5 py-3.5 text-sm whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                        💻 3. Bài Tập Code Đề Cương (<span id="tab-prob-count">5</span> Bài)
+                    </button>
+                </div>
+
+                <!-- TAB CONTENT AREA -->
+                <div id="chapter-content" class="p-5 sm:p-6">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: MOCK EXAM (30 MCQ + 3 CODE) -->
+    <div id="mock-exam-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-6">
+        <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="ptit-gradient text-white px-6 py-4 flex items-center justify-between">
+                <div>
+                    <h2 class="font-extrabold text-lg">🎓 THI THỬ KẾT THÚC HỌC PHẦN — TOÁN RỜI RẠC 1</h2>
+                    <p class="text-xs text-red-100">Cấu trúc chuẩn: 30 Câu Trắc Nghiệm + 3 Bài Lập Trình C++</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="bg-black/30 px-3.5 py-1.5 rounded-xl text-center">
+                        <span class="text-[10px] uppercase text-red-200 block">Thời gian còn lại</span>
+                        <span id="exam-timer" class="font-mono font-extrabold text-lg text-amber-300">60:00</span>
+                    </div>
+                    <button onclick="closeMockExamModal()" class="text-white/80 hover:text-white text-2xl font-bold leading-none cursor-pointer">&times;</button>
+                </div>
+            </div>
+            <div id="mock-exam-body" class="p-6 overflow-y-auto flex-1 space-y-6 bg-slate-50">
+                <!-- Exam content injected here -->
+            </div>
+            <div class="bg-white border-t border-slate-200 px-6 py-3.5 flex items-center justify-between">
+                <span id="exam-status-text" class="text-xs font-semibold text-slate-600">Hãy chọn đáp án cho tất cả câu hỏi trước khi nộp bài.</span>
+                <div class="flex gap-3">
+                    <button onclick="generateMockExam()" class="px-4 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold cursor-pointer">🔄 Đổi đề khác</button>
+                    <button id="btn-submit-exam" onclick="submitMockExam()" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow cursor-pointer">✅ Nộp Bài & Chấm Điểm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: IMPORT DATA FOR CH3, CH4, CH5 -->
+    <div id="import-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between border-b pb-3">
+                <h3 class="font-extrabold text-base text-slate-800">📥 Nạp Dữ Liệu Chương 3, 4, 5</h3>
+                <button onclick="closeImportModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">&times;</button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                Sau khi bạn chạy <b>Bước 2</b> (Chương 3) hoặc <b>Bước 3</b> (Chương 4 & 5), hãy dán đoạn mã dữ liệu vào ô bên dưới để tự động tích hợp vào ứng dụng và lưu vào trình duyệt!
+            </p>
+            <textarea id="import-textarea" rows="8" class="w-full border border-slate-300 rounded-xl p-3 font-mono text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="Dán mã const CH3_DATA = {...} hoặc JSON vào đây..."></textarea>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Đóng</button>
+                <button onclick="processImportData()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">Lưu & Cập Nhật Ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        Thông báo
+    </div>
+
+    <script>
+    // =========================================================================
+    // KHO DỮ LIỆU CHƯƠNG 1: NHẬP MÔN C++ TỪ SỐ 0, TẬP HỢP & PHƯƠNG TRÌNH (ĐẦY ĐỦ)
+    // =========================================================================
+    const CH1_DATA = {
+        id: 1,
+        day: 1,
+        title: "Chương 1 — Nhập môn C++ Cốt lõi, Logic, Tập hợp & Phương trình",
+        subtitle: "Xóa mù C++ trong 3 giờ • Nắm trọn phép toán tập hợp, xâu bit & phương trình nghiệm nguyên",
+        theory: `
+            <div class="space-y-8">
+                <!-- PHẦN 1: C++ TỪ SỐ 0 -->
+                <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">PHẦN A</span>
+                        <h3 class="font-extrabold text-lg text-blue-950">C++ Từ Số 0 Dành Cho Người Chưa Từng Viết Code</h3>
+                    </div>
+                    <p class="text-sm text-slate-700 leading-relaxed">
+                        Trong phòng thi Toán Rời Rạc 1 PTIT, bạn không cần học lập trình hướng đối tượng hay đồ họa phức tạp. Bạn chỉ cần thuộc lòng <b>khung xương chuẩn 7 dòng</b> dưới đây cho mọi bài thi:
+                    </p>
+                    <pre class="bg-slate-900 text-slate-100 p-4 rounded-xl text-xs overflow-x-auto leading-relaxed"><code>#include &lt;bits/stdc++.h&gt; // Dòng 1: Gọi toàn bộ thư viện chuẩn C++ (toán học, mảng, xâu, sắp xếp...)
+using namespace std;     // Dòng 2: Giúp viết cin, cout ngắn gọn thay vì std::cin, std::cout
+
+int main() {             // Dòng 3: Cửa chính bắt đầu chạy chương trình
+    // Viết code xử lý bài toán tại đây
+    return 0;            // Dòng 4: Báo hiệu chương trình kết thúc thành công
+}</code></pre>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-xs">
+                            <h4 class="font-bold text-sm text-blue-800 mb-2">1. Các kiểu dữ liệu sống còn (Tránh lỗi WA/Tràn số)</h4>
+                            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                <li><code class="bg-slate-100 px-1 rounded text-red-600 font-bold">int</code>: Số nguyên từ -2 tỷ đến +2 tỷ (dùng cho <code>n &le; 10<sup>9</sup></code>).</li>
+                                <li><code class="bg-slate-100 px-1 rounded text-red-600 font-bold">long long</code>: Số nguyên cực lớn đến 9 &times; 10<sup>18</sup> (<b>Bắt buộc dùng</b> khi tính tổng, giai thừa, tổ hợp, đếm số lượng lớn).</li>
+                                <li><code class="bg-slate-100 px-1 rounded text-red-600 font-bold">double</code>: Số thực có dấu phẩy (VD: <code>5.0, 7.5</code> trong bài giải phương trình).</li>
+                                <li><code class="bg-slate-100 px-1 rounded text-red-600 font-bold">bool</code>: Chỉ nhận 2 giá trị <code>true</code> (in ra là <b>1</b>) hoặc <code>false</code> (in ra là <b>0</b>).</li>
+                                <li><code class="bg-slate-100 px-1 rounded text-red-600 font-bold">string</code>: Chuỗi ký tự (VD: xâu nhị phân <code>"10110"</code>).</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-blue-100 shadow-xs">
+                            <h4 class="font-bold text-sm text-blue-800 mb-2">2. Nhập xuất, Rẽ nhánh & Vòng lặp</h4>
+                            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                <li><b>Nhập dữ liệu:</b> <code>cin &gt;&gt; a &gt;&gt; b;</code> (Dấu <code>&gt;&gt;</code> hướng vào biến).</li>
+                                <li><b>Xuất kết quả:</b> <code>cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b &lt;&lt; endl;</code> (<code>endl</code> là xuống dòng).</li>
+                                <li><b>Toán tử Logic:</b> <code>&amp;&amp;</code> (VÀ - cả hai cùng đúng), <code>||</code> (HOẶC - ít nhất một đúng), <code>!</code> (PHỦ ĐỊNH), <code>==</code> (So sánh bằng, <b>cấm nhầm với 1 dấu = là gán!</b>), <code>!=</code> (Khác).</li>
+                                <li><b>Vòng lặp for:</b> <code>for (int i = 1; i &lt;= n; i++)</code> &rarr; Cho biến <code>i</code> chạy lần lượt từ <code>1</code> đến <code>n</code>, mỗi bước tăng 1 đơn vị.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHẦN 2: TOÁN RỜI RẠC 1 (SLIDE CHƯƠNG 1 & 2 PTIT) -->
+                <div class="bg-red-50/70 border border-red-200 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-red-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg">PHẦN B</span>
+                        <h3 class="font-extrabold text-lg text-red-950">Kiến Thức Toán Rời Rạc 1 Cốt Lõi (Bám Sát Slide PTIT)</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-red-100 space-y-2">
+                            <h4 class="font-bold text-sm text-red-800">1. Tập hợp & Biểu diễn bằng xâu nhị phân</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Cho tập vũ trụ <span class="math-formula">S = {1, 2, ..., n}</span>. Mỗi tập con <span class="math-formula">A &sube; S</span> được mã hóa thành xâu nhị phân <span class="math-formula">X</span> độ dài <span class="math-formula">n</span> (đánh số từ 1 đến n):
+                            </p>
+                            <div class="bg-slate-100 p-2.5 rounded-lg text-xs font-mono text-slate-800">
+                                X[i] = 1 &hArr; phần tử i &isin; A<br>
+                                X[i] = 0 &hArr; phần tử i &notin; A
+                            </div>
+                            <ul class="text-xs text-slate-700 space-y-1 list-disc pl-4">
+                                <li><b>Hợp (A &cup; B):</b> <code>X[i] == '1' || Y[i] == '1'</code> (Phép OR bit).</li>
+                                <li><b>Giao (A &cap; B):</b> <code>X[i] == '1' &amp;&amp; Y[i] == '1'</code> (Phép AND bit).</li>
+                                <li><b>Hiệu (A \ B):</b> <code>X[i] == '1' &amp;&amp; Y[i] == '0'</code> (Có ở A nhưng không có ở B).</li>
+                                <li><b>Hiệu đối xứng (A &oplus; B):</b> <code>X[i] != Y[i]</code> (Phép XOR bit).</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-red-100 space-y-2">
+                            <h4 class="font-bold text-sm text-red-800">2. Công thức Chia kẹo Euler (Cực hay thi trắc nghiệm)</h4>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                Xét phương trình nghiệm nguyên: <span class="math-formula">x<sub>1</sub> + x<sub>2</sub> + ... + x<sub>n</sub> = k</span>
+                            </p>
+                            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                <li><b>Số nghiệm nguyên không âm (<span class="math-formula">x<sub>i</sub> &ge; 0</span>):</b><br>
+                                    Công thức: <b class="text-red-700">C(n + k - 1, k) = C(n + k - 1, n - 1)</b>.</li>
+                                <li><b>Số nghiệm nguyên dương (<span class="math-formula">x<sub>i</sub> &ge; 1</span>):</b><br>
+                                    Công thức: <b class="text-red-700">C(k - 1, n - 1)</b> (với <span class="math-formula">k &ge; n</span>).</li>
+                                <li><b>Mẹo xử lý chặn dưới (<span class="math-formula">x<sub>i</sub> &ge; a<sub>i</sub></span>):</b><br>
+                                    Đặt <span class="math-formula">y<sub>i</sub> = x<sub>i</sub> - a<sub>i</sub> &ge; 0</span>. Phương trình trở thành:<br>
+                                    <span class="math-formula">y<sub>1</sub> + ... + y<sub>n</sub> = k - (a<sub>1</sub> + ... + a<sub>n</sub>) = K'</span> &rarr; Đáp số: <b>C(n + K' - 1, K')</b>.</li>
+                                <li><b>Mẹo xử lý chặn trên (<span class="math-formula">x<sub>i</sub> &le; m</span>):</b> Dùng nguyên lý bù trừ (Tổng nghiệm không âm trừ đi trường hợp vi phạm <span class="math-formula">x<sub>i</sub> &ge; m + 1</span>).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `,
+        // 30 CÂU TRẮC NGHIỆM CHƯƠNG 1 SOẠN THỦ CÔNG ĐỘC LẬP
+        mcqs: [
+            {
+                q: "Cho tập vũ trụ S = {1, 2, 3, 4, 5, 6}. Hai tập con A và B được biểu diễn bởi xâu nhị phân lần lượt là X = 101100 và Y = 011010. Xâu nhị phân biểu diễn tập hợp A ∪ B là:",
+                options: ["111110", "001000", "100100", "110110"],
+                ans: 0,
+                explain: "Phép hợp A ∪ B lấy các phần tử thuộc A HOẶC thuộc B (tương ứng phép OR từng bit: 1 OR 0 = 1). Xét từng vị trí từ 1 đến 6: (1|0)=1, (0|1)=1, (1|1)=1, (1|0)=1, (0|1)=1, (0|0)=0. Vậy kết quả là 111110."
+            },
+            {
+                q: "Với cùng dữ kiện S = {1, 2, 3, 4, 5, 6}, X = 101100 (tập A) và Y = 011010 (tập B). Tập hợp hiệu A \\ B gồm những phần tử nào?",
+                options: ["{1, 4}", "{2, 5}", "{3}", "{1, 3, 4}"],
+                ans: 0,
+                explain: "X = 101100 nghĩa là A = {1, 3, 4}. Y = 011010 nghĩa là B = {2, 3, 5}. Hiệu A \\ B gồm các phần tử thuộc A nhưng không thuộc B, tức là {1, 4}."
+            },
+            {
+                q: "Có bao nhiêu tập con khác rỗng của tập hợp X = {1, 2, 3, 4, 5, 6, 7}?",
+                options: ["127", "128", "63", "255"],
+                ans: 0,
+                explain: "Một tập hợp có n = 7 phần tử sẽ có tổng cộng 2^7 = 128 tập con (tương ứng 2^7 xâu nhị phân độ dài 7). Trừ đi 1 tập con rỗng (xâu 0000000), ta còn 128 - 1 = 127 tập con khác rỗng."
+            },
+            {
+                q: "Số nghiệm nguyên không âm của phương trình x1 + x2 + x3 + x4 = 10 là:",
+                options: ["C(13, 3) = 286", "C(10, 4) = 210", "C(9, 3) = 84", "C(14, 4) = 1001"],
+                ans: 0,
+                explain: "Áp dụng công thức chia kẹo Euler cho nghiệm nguyên không âm: n = 4 ẩn, tổng k = 10. Số nghiệm là C(n + k - 1, n - 1) = C(4 + 10 - 1, 4 - 1) = C(13, 3) = (13 × 12 × 11) / 6 = 286."
+            },
+            {
+                q: "Số nghiệm nguyên dương (x_i >= 1) của phương trình x1 + x2 + x3 + x4 = 10 là:",
+                options: ["C(9, 3) = 84", "C(13, 3) = 286", "C(10, 3) = 120", "C(9, 4) = 126"],
+                ans: 0,
+                explain: "Áp dụng công thức nghiệm nguyên dương với n = 4, k = 10: C(k - 1, n - 1) = C(10 - 1, 4 - 1) = C(9, 3) = (9 × 8 × 7) / 6 = 84."
+            },
+            {
+                q: "Tìm số nghiệm nguyên của phương trình x1 + x2 + x3 = 15 thỏa mãn điều kiện x1 >= 2, x2 >= 3, x3 >= 1.",
+                options: ["C(11, 2) = 55", "C(15, 2) = 105", "C(17, 2) = 136", "C(10, 2) = 45"],
+                ans: 0,
+                explain: "Đặt y1 = x1 - 2 >= 0, y2 = x2 - 3 >= 0, y3 = x3 - 1 >= 0. Khi đó phương trình trở thành y1 + y2 + y3 = 15 - (2 + 3 + 1) = 9. Số nghiệm nguyên không âm của phương trình mới với n = 3, K' = 9 là C(3 + 9 - 1, 3 - 1) = C(11, 2) = 55."
+            },
+            {
+                q: "Tìm số nghiệm nguyên không âm của phương trình x1 + x2 + x3 = 10 với điều kiện x1 <= 4.",
+                options: ["C(12, 2) - C(7, 2) = 45", "C(12, 2) - C(8, 2) = 38", "C(12, 2) = 66", "C(7, 2) = 21"],
+                ans: 0,
+                explain: "Tổng số nghiệm nguyên không âm (chưa xét x1 <= 4) là C(3 + 10 - 1, 2) = C(12, 2) = 66. Số nghiệm vi phạm điều kiện (tức là x1 >= 5): đặt y1 = x1 - 5 >= 0 => y1 + x2 + x3 = 5, có C(3 + 5 - 1, 2) = C(7, 2) = 21 nghiệm. Vậy số nghiệm thỏa mãn là 66 - 21 = 45."
+            },
+            {
+                q: "Trong ngôn ngữ C++, biểu thức điều kiện nào kiểm tra đúng mệnh đề: 'Phương trình bậc nhất ax + b = 0 (với a, b là số thực) có nghiệm duy nhất'?",
+                options: ["a != 0", "a == 0 && b == 0", "a == 0 && b != 0", "a != 0 && b != 0"],
+                ans: 0,
+                explain: "Phương trình bậc nhất ax + b = 0 có nghiệm duy nhất x = -b/a khi và chỉ khi hệ số a khác 0 (trong C++ viết là a != 0). Nếu b = 0 và a != 0 thì phương trình vẫn có nghiệm duy nhất x = 0."
+            },
+            {
+                q: "Xét mệnh đề p = 'Phương trình ax + b = 0 có ít nhất một nghiệm thực âm'. Với a = 0 và b = 0, giá trị chân lý của p là gì?",
+                options: ["Đúng (1), vì phương trình có vô số nghiệm thực nên chắc chắn chứa các số thực âm", "Sai (0), vì 0 không phải số âm", "Sai (0), vì phương trình vô nghiệm", "Không xác định"],
+                ans: 0,
+                explain: "Bám sát slide Phương trình 01 của PTIT: Khi a = 0 và b = 0, phương trình 0x + 0 = 0 nghiệm đúng với mọi x ∈ R (vô số nghiệm). Tập R chắc chắn tồn tại vô số số âm, nên mệnh đề 'có ít nhất một nghiệm thực âm' là ĐÚNG (in ra 1)."
+            },
+            {
+                q: "Trong C++, kết quả in ra màn hình của đoạn lệnh sau là gì?\nint a = 5, b = 2;\ncout << a / b << \" \" << (double)a / b;",
+                options: ["2 2.5", "2.5 2.5", "2 2", "2.5 2"],
+                ans: 0,
+                explain: "Trong C++, phép chia hai số nguyên (int / int) sẽ lấy phần nguyên nên 5 / 2 = 2. Khi ép kiểu (double)a / b, phép chia trở thành chia số thực nên cho kết quả 2.5."
+            },
+            {
+                q: "Cho đoạn code C++:\nint s = 0;\nfor (int i = 1; i <= 10; i += 2) s += i;\ncout << s;\nGiá trị in ra là bao nhiêu?",
+                options: ["25", "30", "55", "16"],
+                ans: 0,
+                explain: "Vòng lặp chạy với i nhận các giá trị lẻ từ 1 đến 10: i = 1, 3, 5, 7, 9. Tổng s = 1 + 3 + 5 + 7 + 9 = 25."
+            },
+            {
+                q: "Mệnh đề logic ¬(p ∨ q) tương đương logic với biểu thức nào sau đây (Luật De Morgan)?",
+                options: ["¬p ∧ ¬q", "¬p ∨ ¬q", "p ∧ q", "p → ¬q"],
+                ans: 0,
+                explain: "Theo định luật De Morgan trong Logic mệnh đề: Phủ định của phép tuyển (OR) là phép hội (AND) của các phủ định: ¬(p ∨ q) ≡ ¬p ∧ ¬q."
+            },
+            {
+                q: "Cho p là mệnh đề Đúng (1), q là mệnh đề Sai (0). Giá trị chân lý của phép kéo theo p → q là:",
+                options: ["Sai (0)", "Đúng (1)", "Không xác định", "Tương đương q → p"],
+                ans: 0,
+                explain: "Trong bảng chân lý phép kéo theo p → q, phép kéo theo CHỈ SAI duy nhất trong trường hợp giả thiết p Đúng (1) mà kết luận q Sai (0)."
+            },
+            {
+                q: "Trong C++, để lưu trữ giá trị số nguyên lên tới 10^14 mà không bị tràn số (Overflow), ta phải khai báo biến kiểu nào?",
+                options: ["long long", "int", "short", "bool"],
+                ans: 0,
+                explain: "Kiểu int 32-bit chỉ lưu tối đa khoảng 2.14 × 10^9. Để lưu tới 10^14, ta bắt buộc dùng kiểu long long (64-bit, lưu tối đa ~9.22 × 10^18)."
+            },
+            {
+                q: "Cho hai tập hợp A, B hữu hạn biết |A| = 25, |B| = 30 và |A ∩ B| = 10. Số phần tử của tập hợp A ∪ B là:",
+                options: ["45", "55", "65", "35"],
+                ans: 0,
+                explain: "Theo nguyên lý bù trừ cho 2 tập hợp: |A ∪ B| = |A| + |B| - |A ∩ B| = 25 + 30 - 10 = 45."
+            },
+            {
+                q: "Độ phức tạp thời gian của đoạn chương trình C++ sau theo ký hiệu Big-O là gì?\nfor (int i = 1; i <= n; i++)\n  for (int j = i; j <= n; j++) sum++;",
+                options: ["O(n^2)", "O(n)", "O(n log n)", "O(2^n)"],
+                ans: 0,
+                explain: "Số lần thực hiện lệnh sum++ là n + (n-1) + ... + 1 = n(n+1)/2 = 0.5n^2 + 0.5n. Bỏ hằng số và bậc thấp, độ phức tạp là O(n^2)."
+            },
+            {
+                q: "Khi nộp bài trên hệ thống chấm tự động PTIT với giới hạn thời gian 1 giây, thuật toán có độ phức tạp O(n^2) thường chạy qua (AC) khi giới hạn n tối đa khoảng bao nhiêu?",
+                options: ["n <= 5000", "n <= 10^6", "n <= 10^9", "n <= 10^12"],
+                ans: 0,
+                explain: "Máy chấm C++ thực hiện khoảng 10^8 phép tính mỗi giây. Với O(n^2), nếu n = 5000 thì n^2 = 2.5 × 10^7 phép tính (chạy dưới 0.3s, an toàn). Nếu n = 10^6 thì n^2 = 10^12 sẽ bị lỗi Time Limit Exceeded (TLE)."
+            },
+            {
+                q: "Cho chuỗi string s = \"10110\"; trong C++. Lệnh s.size() trả về giá trị bao nhiêu và ký tự s[2] là gì?",
+                options: ["5 và '1'", "5 và '0'", "4 và '1'", "6 và '1'"],
+                ans: 0,
+                explain: "Chuỗi \"10110\" có 5 ký tự nên s.size() = 5. Chỉ số (index) của string trong C++ bắt đầu từ 0: s[0]='1', s[1]='0', s[2]='1'."
+            },
+            {
+                q: "Trong logic vị từ (Slide Chương 1 PTIT), hai công thức ∀x ∃y Love(x, y) và ∃y ∀x Love(x, y) có ý nghĩa như thế nào?",
+                options: ["Khác nhau: câu đầu là 'Mọi người đều có ai đó để yêu', câu sau là 'Có một người được tất cả mọi người yêu'", "Hoàn toàn tương đương nhau", "Cả hai đều luôn sai", "Cả hai đều có nghĩa là 'Mọi người đều yêu nhau'"],
+                ans: 0,
+                explain: "Trích nguyên văn Slide Ngữ nghĩa logic vị từ PTIT: Không được hoán đổi thứ tự các lượng tử khác loại! ∀x∃y Love(x,y) = Mọi người đều có ai đó yêu (mỗi người có thể yêu người khác nhau); ∃y∀x Love(x,y) = Có một người duy nhất được tất cả mọi người yêu."
+            },
+            {
+                q: "Phương trình bậc hai ax^2 + bx + c = 0 (với a != 0) có hai nghiệm thực trái dấu khi và chỉ khi:",
+                options: ["a * c < 0", "b^2 - 4ac > 0", "a * c > 0", "-b / a < 0"],
+                ans: 0,
+                explain: "Theo định lý Vi-ét, tích hai nghiệm x1 * x2 = c / a. Hai nghiệm trái dấu khi x1 * x2 < 0 ⇔ c / a < 0 ⇔ a * c < 0 (lúc này Delta = b^2 - 4ac tự động dương)."
+            },
+            {
+                q: "Trong C++, nếu viết điều kiện `if (a = 0)` thay vì `if (a == 0)` thì chuyện gì sẽ xảy ra?",
+                options: ["Biến a bị gán bằng 0 và biểu thức điều kiện luôn nhận giá trị Sai (false)", "Chương trình báo lỗi biên dịch ngay lập tức", "Biểu thức luôn nhận giá trị Đúng (true)", "Không có sự khác biệt nào"],
+                ans: 0,
+                explain: "Dấu = đơn là phép gán. Lệnh (a = 0) gán số 0 vào biến a, sau đó trả về giá trị 0 (tương đương false trong C++), khiến khối lệnh bên trong if không bao giờ chạy!"
+            },
+            {
+                q: "Tập hợp rỗng ∅ có bao nhiêu tập con?",
+                options: ["1", "0", "2", "Vô số"],
+                ans: 0,
+                explain: "Tập rỗng có 0 phần tử, số tập con là 2^0 = 1 (chính là bản thân tập rỗng ∅)."
+            },
+            {
+                q: "Cho xâu nhị phân X độ dài n = 5 biểu diễn tập con A của S = {1, 2, 3, 4, 5}. Nếu A = {2, 5} thì xâu X là:",
+                options: ["01001", "10010", "01010", "10100"],
+                ans: 0,
+                explain: "Phần tử thứ 2 và thứ 5 thuộc A nên tại vị trí 2 và 5 đặt bit 1, các vị trí 1, 3, 4 đặt bit 0 => 01001."
+            },
+            {
+                q: "Có bao nhiêu cách chia 12 chiếc kẹo giống hệt nhau cho 4 đứa trẻ sao cho mỗi đứa nhận ít nhất 1 chiếc kẹo?",
+                options: ["C(11, 3) = 165", "C(15, 3) = 455", "C(12, 4) = 495", "4^12"],
+                ans: 0,
+                explain: "Bài toán tương đương tìm số nghiệm nguyên dương của x1 + x2 + x3 + x4 = 12. Áp dụng công thức C(k - 1, n - 1) = C(12 - 1, 4 - 1) = C(11, 3) = 165."
+            },
+            {
+                q: "Đoạn code C++ sau in ra kết quả gì?\nint x = 10;\nwhile (x > 0) { x -= 3; }\ncout << x;",
+                options: ["-2", "1", "0", "-3"],
+                ans: 0,
+                explain: "Theo dõi từng bước biến x: Ban đầu x = 10 (>0) -> x = 7 (>0) -> x = 4 (>0) -> x = 1 (>0) -> x = -2. Lúc này x > 0 sai nên vòng lặp dừng và in ra -2."
+            },
+            {
+                q: "Biểu diễn tập hợp A = {x ∈ Z | -2 <= x < 3} dưới dạng liệt kê phần tử là:",
+                options: ["{-2, -1, 0, 1, 2}", "{-2, -1, 0, 1, 2, 3}", "{-1, 0, 1, 2}", "{0, 1, 2}"],
+                ans: 0,
+                explain: "x là số nguyên (Z) thỏa mãn lớn hơn hoặc bằng -2 và nhỏ hơn hẳn 3, nên x nhận các giá trị -2, -1, 0, 1, 2."
+            },
+            {
+                q: "Phép toán bit XOR (ký hiệu ^ trong C++) của hai số nhị phân 1011 ^ 1101 cho kết quả là:",
+                options: ["0110", "1001", "1111", "0010"],
+                ans: 0,
+                explain: "Phép XOR trả về 1 nếu hai bit khác nhau, trả về 0 nếu hai bit giống nhau: 1^1=0, 0^1=1, 1^0=1, 1^1=0 => 0110."
+            },
+            {
+                q: "Trong C++, lệnh `break;` bên trong vòng lặp `for` có tác dụng gì?",
+                options: ["Thoát khỏi vòng lặp chứa nó ngay lập tức", "Bỏ qua lượt lặp hiện tại và nhảy sang lượt lặp tiếp theo", "Kết thúc toàn bộ chương trình main()", "Khởi động lại vòng lặp từ đầu"],
+                ans: 0,
+                explain: "Lệnh break dùng để ngắt và thoát hẳn ra khỏi vòng lặp hiện tại ngay khi tìm thấy điều kiện mong muốn (giúp tiết kiệm thời gian chạy). Lệnh bỏ qua lượt hiện tại là continue."
+            },
+            {
+                q: "Để kiểm tra một số nguyên dương n có phải là số chẵn hay không trong C++, ta viết điều kiện nào?",
+                options: ["n % 2 == 0", "n / 2 == 0", "n % 2 = 0", "n & 1 == 1"],
+                ans: 0,
+                explain: "Toán tử % là phép chia lấy dư. Số chẵn chia cho 2 dư 0 nên điều kiện chuẩn xác là n % 2 == 0."
+            },
+            {
+                q: "Số nghiệm nguyên không âm của bất phương trình x1 + x2 + x3 <= 6 là bao nhiêu?",
+                options: ["C(9, 3) = 84", "C(8, 2) = 28", "C(6, 3) = 20", "C(9, 2) = 36"],
+                ans: 0,
+                explain: "Mẹo kinh điển: Thêm một ẩn phụ không âm x4 = 6 - (x1 + x2 + x3) >= 0. Bất phương trình trở thành phương trình x1 + x2 + x3 + x4 = 6. Số nghiệm nguyên không âm với n = 4, k = 6 là C(4 + 6 - 1, 6) = C(9, 6) = C(9, 3) = 84."
+            }
+        ],
+        // 5 BÀI TẬP CODE CHƯƠNG 1 (MỖI BÀI 10 CÂU TRẮC NGHIỆM HIỂU SÂU = 50 CÂU)
+        problems: [
+            {
+                code: "TRR1_1009",
+                title: "Phương trình 01",
+                statement: "Cho trước hai số thực a và b. Xét mệnh đề p = \"Phương trình ax + b = 0 có ít nhất một nghiệm thực âm\". Hãy xác định giá trị chân lý của p (in ra 1 nếu đúng, 0 nếu sai).",
+                inputSpec: "Một dòng duy nhất chứa hai số thực a, b (|a|, |b| <= 10^9).",
+                outputSpec: "In ra 1 nếu mệnh đề p đúng, ngược lại in ra 0.",
+                sampleIn: "5.0 7.5",
+                sampleOut: "1",
+                analysis: [
+                    "<b>Bước 1 — Biện luận theo hệ số a:</b> Phương trình bậc nhất <code>ax + b = 0</code> không thể lấy <code>-b/a</code> ngay vì có thể bị lỗi chia cho 0 khi <code>a = 0</code>.",
+                    "<b>Bước 2 — Trường hợp a = 0:</b> Phương trình trở thành <code>0x + b = 0</code>. Nếu <code>b = 0</code> thì phương trình có vô số nghiệm <code>x &isin; R</code> (chắc chắn chứa số thực âm &rarr; <b>Đúng, in 1</b>). Nếu <code>b != 0</code> thì vô nghiệm (&rarr; <b>Sai, in 0</b>).",
+                    "<b>Bước 3 — Trường hợp a != 0:</b> Phương trình có nghiệm duy nhất <code>x = -b / a</code>. Nghiệm này âm (<code>x &lt; 0</code>) khi và chỉ khi <code>a</code> và <code>b</code> cùng dấu (cùng dương hoặc cùng âm)."
+                ],
+                cppCode: `#include <bits/stdc++.h> // Khai báo thư viện chuẩn C++
+using namespace std;     // Sử dụng không gian tên chuẩn
+
+int main() {
+    double a, b;         // Khai báo 2 biến số thực a, b
+    cin >> a >> b;       // Nhập giá trị a và b từ bàn phím
+    
+    bool p = false;      // Biến p lưu kết quả mệnh đề, mặc định là Sai (0)
+    
+    if (a == 0) {        // Trường hợp 1: Hệ số a bằng 0
+        if (b == 0) {    // Phương trình 0x + 0 = 0 có vô số nghiệm thực -> có nghiệm âm
+            p = true;    // Mệnh đề p Đúng (1)
+        }
+    } else {             // Trường hợp 2: Hệ số a khác 0, nghiệm là x = -b/a
+        // Nghiệm x = -b/a < 0 khi a và b cùng dấu (cùng > 0 hoặc cùng < 0)
+        if ((a > 0 && b > 0) || (a < 0 && b < 0)) {
+            p = true;    // Mệnh đề p Đúng (1)
+        }
+    }
+    
+    cout << p << endl;   // In ra 1 nếu p là true, 0 nếu p là false
+    return 0;            // Kết thúc chương trình
+}`,
+                deepQuiz: [
+                    { q: "Tại sao trong bài TRR1_1009 ta phải khai báo `double a, b;` thay vì `int a, b;`?", options: ["Vì đề bài cho a, b là hai số thực (ví dụ 5.0 và 7.5)", "Vì kiểu int không dùng được dấu ==", "Vì kiểu double chạy nhanh hơn int", "Vì cout chỉ in được biến bool khi có double"], ans: 0, explain: "Ví dụ Input của đề là `5.0 7.5`. Nếu khai báo `int a, b`, `cin >> a` sẽ đọc số `5`, gặp dấu chấm `.` sẽ dừng lại và đọc sai hoàn toàn dữ liệu phía sau." },
+                    { q: "Nếu Input là `0.0 0.0`, chương trình trên sẽ in ra kết quả nào?", options: ["1", "0", "Lỗi chia cho 0", "-0"], ans: 0, explain: "Khi a = 0 và b = 0, nhánh `if (a == 0)` và `if (b == 0)` được thực thi, gán `p = true` và in ra `1`." },
+                    { q: "Nếu Input là `0.0 -5.0`, phương trình 0x - 5 = 0 có nghiệm không và output là gì?", options: ["Vô nghiệm, output là 0", "Có nghiệm x = -5, output là 1", "Vô số nghiệm, output là 1", "Lỗi biên dịch"], ans: 0, explain: "Với a = 0 và b = -5, điều kiện `if (b == 0)` sai nên `p` giữ nguyên giá trị ban đầu là `false` (in ra `0`)." },
+                    { q: "Nếu Input là `-3.5 0.0`, nghiệm của phương trình -3.5x = 0 là bao nhiêu và output là gì?", options: ["x = 0 (không phải số âm), output là 0", "x = 0 (là số âm), output là 1", "Vô nghiệm, output là 0", "Vô số nghiệm, output là 1"], ans: 0, explain: "Số 0 không phải là số thực âm. Điều kiện `(a > 0 && b > 0) || (a < 0 && b < 0)` trả về false vì b = 0, nên in ra 0." },
+                    { q: "Có thể viết gọn điều kiện kiểm tra a và b cùng dấu khác 0 thành biểu thức toán học nào sau đây?", options: ["a * b > 0", "a + b > 0", "a * b >= 0", "a / b < 0"], ans: 0, explain: "Tích của hai số thực dương (a * b > 0) khi và chỉ khi hai số đó khác 0 và cùng dấu (cùng dương hoặc cùng âm)." },
+                    { q: "Điều gì xảy ra nếu ta không xét `if (a == 0)` mà viết thẳng `if (-b / a < 0)`?", options: ["Bị lỗi Runtime Error (chia cho 0) hoặc ra kết quả sai khi a = 0", "Vẫn chạy đúng mọi test", "Chương trình tự hiểu a = 1", "Trình biên dịch tự sửa lỗi"], ans: 0, explain: "Phép chia cho 0 là lỗi nghiêm trọng trong lập trình. Luôn phải tách riêng trường hợp mẫu số a == 0 trước khi chia." },
+                    { q: "Trong C++, khi thực hiện `cout << p;` với `bool p = true;`, màn hình sẽ hiển thị gì?", options: ["Số 1", "Chữ true", "Chữ TRUE", "Số -1"], ans: 0, explain: "Mặc định trong C++, giá trị kiểu `bool` khi xuất qua `cout` sẽ tự động chuyển thành `1` (nếu true) và `0` (nếu false)." },
+                    { q: "Nếu đề bài đổi thành: 'Phương trình ax + b = 0 có nghiệm thực KHÔNG ÂM (x >= 0)', thì với a = 5, b = 0 kết quả là gì?", options: ["1 (Đúng)", "0 (Sai)", "Vô nghiệm", "Tràn số"], ans: 0, explain: "Với a = 5, b = 0, nghiệm là x = 0. Vì 0 >= 0 (không âm) nên mệnh đề Đúng (1)." },
+                    { q: "Dòng `bool p = false;` có ý nghĩa gì trong cấu trúc chương trình?", options: ["Khởi tạo giá trị mặc định ban đầu cho p là Sai (0), tránh biến chứa giá trị rác", "Khai báo p là một hằng số không thể thay đổi", "Bắt buộc p luôn bằng 0 đến hết bài", "In số 0 ra màn hình"], ans: 0, explain: "Trong C++, biến cục bộ trong hàm `main()` nếu không khởi tạo giá trị ban đầu có thể mang giá trị rác ngẫu nhiên trong bộ nhớ." },
+                    { q: "Độ phức tạp thời gian của thuật toán giải bài TRR1_1009 là bao nhiêu?", options: ["O(1)", "O(n)", "O(log n)", "O(n^2)"], ans: 0, explain: "Chương trình chỉ thực hiện một vài phép so sánh cố định không phụ thuộc vào độ lớn dữ liệu đầu vào nên độ phức tạp là hằng số O(1)." }
+                ]
+            },
+            {
+                code: "TRR1_1010",
+                title: "Phương trình 02",
+                statement: "Cho trước ba số thực a, b, c. Xét mệnh đề p = \"Phương trình bậc hai ax^2 + bx + c = 0 có đúng hai nghiệm thực phân biệt\". Hãy xác định giá trị chân lý của p (in ra 1 nếu đúng, 0 nếu sai).",
+                inputSpec: "Một dòng duy nhất chứa ba số thực a, b, c.",
+                outputSpec: "In ra 1 nếu phương trình có đúng 2 nghiệm thực phân biệt, ngược lại in ra 0.",
+                sampleIn: "1.0 -3.0 2.0",
+                sampleOut: "1",
+                analysis: [
+                    "<b>Bước 1 — Bẫy kinh điển của đề thi:</b> Đề bài chỉ nói 'phương trình <code>ax^2 + bx + c = 0</code>' chứ <b>không hề cam kết a &ne; 0</b>!",
+                    "<b>Bước 2 — Nếu a = 0:</b> Phương trình suy biến thành bậc nhất <code>bx + c = 0</code>. Phương trình bậc nhất chỉ có thể vô nghiệm, 1 nghiệm duy nhất, hoặc vô số nghiệm — <b>không bao giờ có đúng 2 nghiệm phân biệt</b> (&rarr; <code>p = false</code>).",
+                    "<b>Bước 3 — Nếu a != 0:</b> Tính biệt thức <code>delta = b*b - 4*a*c</code>. Phương trình có đúng 2 nghiệm thực phân biệt khi và chỉ khi <code>a != 0 &amp;&amp; delta &gt; 0</code>."
+                ],
+                cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    double a, b, c;           // Khai báo 3 hệ số thực a, b, c
+    cin >> a >> b >> c;       // Đọc dữ liệu từ input
+    
+    bool p = false;           // Mặc định mệnh đề là Sai (0)
+    
+    if (a != 0) {             // Bắt buộc a khác 0 thì mới là phương trình bậc 2
+        double delta = b * b - 4 * a * c; // Tính biệt thức Delta = b^2 - 4ac
+        if (delta > 0) {      // Delta > 0 thì có 2 nghiệm thực phân biệt
+            p = true;         // Mệnh đề Đúng (1)
+        }
+    }
+    
+    cout << p << endl;        // In kết quả 1 hoặc 0
+    return 0;
+}`,
+                deepQuiz: [
+                    { q: "Tại sao trong bài TRR1_1010 ta bắt buộc phải kiểm tra điều kiện `a != 0` trước khi xét `delta > 0`?", options: ["Vì nếu a = 0, b = 2, c = 1 thì delta = b^2 - 4ac = 4 > 0 nhưng phương trình 2x + 1 = 0 chỉ có 1 nghiệm!", "Vì nếu a = 0 thì biến delta bị tràn bộ nhớ", "Vì C++ cấm nhân 4 * a * c khi a = 0", "Không cần kiểm tra a != 0 vẫn đúng mọi trường hợp"], ans: 0, explain: "Đây là bẫy chết người trong đề thi PTIT! Khi a = 0, b = 2, c = 1, công thức b^2 - 4ac vẫn ra 4 > 0, nhưng thực chất đó là phương trình bậc nhất 2x + 1 = 0 chỉ có 1 nghiệm duy nhất." },
+                    { q: "Với Input `0.0 0.0 0.0`, phương trình có vô số nghiệm. Vậy output của bài TRR1_1010 là gì?", options: ["0, vì đề yêu cầu 'có ĐÚNG hai nghiệm thực phân biệt'", "1, vì vô số nghiệm thì chứa 2 nghiệm", "Lỗi runtime", "-1"], ans: 0, explain: "Đề bài hỏi 'có ĐÚNG hai nghiệm thực phân biệt'. Vô số nghiệm không phải là đúng 2 nghiệm, nên đáp án là 0." },
+                    { q: "Trong C++, tại sao nên viết `b * b` thay vì dùng hàm `pow(b, 2)` khi tính Delta?", options: ["`b * b` chính xác tuyệt đối và chạy nhanh hơn hàm `pow`", "Hàm `pow` không hỗ trợ số thực double", "Hàm `pow` chỉ dùng được cho số nguyên dương", "`b * b` tự động làm tròn thành số nguyên"], ans: 0, explain: "Hàm `pow()` tính toán theo số thực dấu phẩy động bằng logarit/mũ nên đôi khi gây sai số nhỏ ở chữ số thập phân cuối cùng và chậm hơn phép nhân trực tiếp `b * b`." },
+                    { q: "Nếu Input là `1.0 -2.0 1.0`, giá trị của `delta` và kết quả in ra là gì?", options: ["delta = 0, in ra 0", "delta = 0, in ra 1", "delta = 8, in ra 1", "delta = -4, in ra 0"], ans: 0, explain: "delta = (-2)^2 - 4*1*1 = 4 - 4 = 0. Phương trình có nghiệm kép (1 nghiệm), không phải 2 nghiệm phân biệt nên in ra 0." },
+                    { q: "Nếu đề bài đổi thành: 'Phương trình ax^2 + bx + c = 0 có ít nhất một nghiệm thực', điều kiện khi `a != 0` sẽ đổi thành gì?", options: ["delta >= 0", "delta > 0", "delta == 0", "delta < 0"], ans: 0, explain: "Có ít nhất 1 nghiệm thực nghĩa là có 1 nghiệm kép (delta == 0) hoặc 2 nghiệm phân biệt (delta > 0), gộp lại là `delta >= 0`." },
+                    { q: "Có thể gộp hai lệnh `if (a != 0)` và `if (delta > 0)` thành một câu lệnh `if` duy nhất như thế nào?", options: ["if (a != 0 && b * b - 4 * a * c > 0) p = true;", "if (a != 0 || b * b - 4 * a * c > 0) p = true;", "if (a == 0 && b * b - 4 * a * c > 0) p = true;", "if (b * b - 4 * a * c >= 0) p = true;"], ans: 0, explain: "Toán tử `&&` (VÀ) yêu cầu cả hai vế đều đúng: vừa phải có `a != 0`, vừa phải có `delta > 0`." },
+                    { q: "Với Input `-2.0 5.0 -2.0`, giá trị của `delta` là bao nhiêu?", options: ["9", "41", "-9", "16"], ans: 0, explain: "delta = 5^2 - 4 * (-2) * (-2) = 25 - 16 = 9 > 0." },
+                    { q: "Nếu khai báo `double delta` bên trong cặp ngoặc nhọn `{ ... }` của lệnh `if (a != 0)`, ta có thể dùng biến `delta` ở bên ngoài dấu `}` đó không?", options: ["Không, vì biến cục bộ chỉ tồn tại trong khối ngoặc nhọn `{}` khai báo nó", "Có, dùng thoải mái ở mọi nơi trong hàm main", "Có, nhưng giá trị của nó tự reset về 0", "Chỉ dùng được nếu in bằng printf"], ans: 0, explain: "Theo quy tắc tầm vực (scope) trong C++, biến khai báo bên trong khối lệnh `{ ... }` sẽ bị hủy ngay khi thoát khỏi dấu `}` đóng của khối đó." },
+                    { q: "Nếu đề bài cho hệ số a, b, c là các số nguyên lớn tới 10^9, phép nhân `b * b` nếu dùng kiểu `int` sẽ gặp lỗi gì?", options: ["Tràn số nguyên (Integer Overflow) vì (10^9)^2 = 10^18 vượt quá giới hạn 2×10^9 của int", "Lỗi chia cho 0", "Tự động chuyển sang double", "Không có lỗi gì"], ans: 0, explain: "10^9 * 10^9 = 10^18, vượt xa giới hạn ~2.14 × 10^9 của `int`, gây ra số âm rác. Dùng `double` hoặc `long long` sẽ tránh được lỗi này." },
+                    { q: "Kết quả in ra của chương trình TRR1_1010 luôn nằm trong tập giá trị nào?", options: ["{0, 1}", "{-1, 0, 1}", "{0, 1, 2}", "Mọi số thực"], ans: 0, explain: "Vì đầu ra là giá trị chân lý của mệnh đề p nên chỉ có thể là 0 (Sai) hoặc 1 (Đúng)." }
+                ]
+            },
+            {
+                code: "TRR1_1011",
+                title: "Phương trình 03",
+                statement: "Cho trước ba số thực a, b, c. Xét mệnh đề p = \"Phương trình ax^2 + bx + c = 0 vô nghiệm thực\". Hãy xác định giá trị chân lý của p (in ra 1 nếu vô nghiệm, 0 nếu có ít nhất một nghiệm thực).",
+                inputSpec: "Một dòng chứa ba số thực a, b, c.",
+                outputSpec: "In ra 1 nếu phương trình vô nghiệm thực, ngược lại in ra 0.",
+                sampleIn: "0.0 0.0 5.5",
+                sampleOut: "1",
+                analysis: [
+                    "<b>Bước 1 — Phân tích toàn bộ các tình huống vô nghiệm:</b>",
+                    "<b>Trường hợp 1 (a = 0, b = 0, c != 0):</b> Phương trình trở thành <code>0x + c = 0</code> với <code>c &ne; 0</code> (ví dụ <code>5.5 = 0</code>) &rarr; Vô lý &rarr; <b>Vô nghiệm (in 1)</b>. Lưu ý: Nếu <code>c = 0</code> thì có vô số nghiệm (in 0).",
+                    "<b>Trường hợp 2 (a = 0, b != 0):</b> Phương trình bậc nhất <code>bx + c = 0</code> luôn có nghiệm <code>x = -c/b</code> &rarr; Không vô nghiệm (in 0).",
+                    "<b>Trường hợp 3 (a != 0):</b> Phương trình bậc hai vô nghiệm thực khi và chỉ khi <code>delta = b*b - 4*a*c &lt; 0</code>."
+                ],
+                cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    double a, b, c;
+    cin >> a >> b >> c;
+    
+    bool p = false; // Mặc định p = false (có nghiệm)
+    
+    if (a == 0) {
+        // Nếu a = 0 và b = 0 nhưng c != 0 (VD: 0x + 5 = 0) -> Vô nghiệm
+        if (b == 0 && c != 0) {
+            p = true;
+        }
+    } else {
+        // Nếu a != 0, phương trình bậc 2 vô nghiệm khi Delta < 0
+        double delta = b * b - 4 * a * c;
+        if (delta < 0) {
+            p = true;
+        }
+    }
+    
+    cout << p << endl;
+    return 0;
+}`,
+                deepQuiz: [
+                    { q: "Với Input `0.0 0.0 0.0`, phương trình 0x^2 + 0x + 0 = 0 có vô nghiệm không và output là gì?", options: ["Có vô số nghiệm nên KHÔNG vô nghiệm, output là 0", "Vô nghiệm, output là 1", "Lỗi chia cho 0", "Output là -1"], ans: 0, explain: "0 = 0 luôn đúng với mọi x ∈ R nên phương trình có vô số nghiệm. Điều kiện `b == 0 && c != 0` sai vì c = 0, do đó in ra 0." },
+                    { q: "Với Input `0.0 4.0 8.0`, output của bài TRR1_1011 là gì?", options: ["0", "1", "-2", "Lỗi biên dịch"], ans: 0, explain: "Khi a = 0 và b = 4 != 0, phương trình 4x + 8 = 0 có nghiệm x = -2. Vì có nghiệm nên mệnh đề 'vô nghiệm' là Sai (0)." },
+                    { q: "Nếu Input là `2.0 1.0 3.0`, giá trị `delta` là bao nhiêu và output là gì?", options: ["delta = -23, output là 1", "delta = 25, output là 0", "delta = -23, output là 0", "delta = 0, output là 0"], ans: 0, explain: "delta = 1^2 - 4 * 2 * 3 = 1 - 24 = -23 < 0. Phương trình bậc hai có delta < 0 nên vô nghiệm thực, in ra 1." },
+                    { q: "Mệnh đề 'Phương trình vô nghiệm thực' trong TRR1_1011 chính là phủ định (¬) của mệnh đề nào?", options: ["Phương trình có ít nhất một nghiệm thực", "Phương trình có đúng hai nghiệm phân biệt", "Phương trình có nghiệm kép", "Phương trình có vô số nghiệm"], ans: 0, explain: "Một phương trình trên tập số thực chỉ có 2 khả năng: hoặc VÔ NGHIỆM (0 nghiệm), hoặc CÓ ÍT NHẤT 1 NGHIỆM (>= 1 nghiệm). Hai mệnh đề này phủ định hoàn toàn lẫn nhau." },
+                    { q: "Nếu viết `if (b == 0 && c != 0)` ở ngoài nhánh `if (a == 0)` thì sẽ sai với bộ test nào sau đây?", options: ["a = 1, b = 0, c = -4 (x^2 - 4 = 0 có 2 nghiệm nhưng vẫn bị báo vô nghiệm!)", "a = 0, b = 0, c = 5", "a = 0, b = 2, c = 0", "Không sai với bộ test nào"], ans: 0, explain: "Với x^2 - 4 = 0 (a = 1, b = 0, c = -4), b bằng 0 và c khác 0 nhưng a != 0 nên phương trình có 2 nghiệm x = ±2. Do đó điều kiện `b == 0 && c != 0` chỉ đúng khi `a == 0`." },
+                    { q: "Với Input `1.0 2.0 1.0`, phương trình x^2 + 2x + 1 = 0 cho output là gì?", options: ["0", "1", "-1", "2"], ans: 0, explain: "delta = 2^2 - 4*1*1 = 0. Phương trình có nghiệm kép x = -1 (tức là có nghiệm), nên mệnh đề vô nghiệm là Sai (0)." },
+                    { q: "Trong C++, phép so sánh `c != 0` có ý nghĩa gì?", options: ["Kiểm tra giá trị biến c có khác 0 hay không", "Gán biến c bằng 0", "Kiểm tra c lớn hơn 0", "Tính giai thừa của c"], ans: 0, explain: "Dấu `!=` là toán tử so sánh 'khác' trong C++." },
+                    { q: "NếuInput là `0.0 0.0 -0.0001`, chương trình in ra gì?", options: ["1", "0", "Lỗi tràn số", "-1"], ans: 0, explain: "a = 0, b = 0 và c = -0.0001 khác 0, thỏa mãn `b == 0 && c != 0` nên in ra 1." },
+                    { q: "Có bao nhiêu trường hợp khiến phương trình ax^2 + bx + c = 0 vô nghiệm trên tập số thực R?", options: ["2 trường hợp: (a=0, b=0, c!=0) hoặc (a!=0, delta < 0)", "Chỉ 1 trường hợp: delta < 0", "3 trường hợp", "Vô số trường hợp"], ans: 0, explain: "Chỉ có đúng 2 trường hợp tách biệt theo hệ số a: khi a = 0 thì cần b = 0, c != 0; khi a != 0 thì cần delta < 0." },
+                    { q: "Độ phức tạp không gian (bộ nhớ) của chương trình TRR1_1011 là bao nhiêu?", options: ["O(1)", "O(n)", "O(n^2)", "O(log n)"], ans: 0, explain: "Chương trình chỉ sử dụng 4 biến đơn (a, b, c, delta, p), tốn lượng bộ nhớ cố định O(1)." }
+                ]
+            },
+            {
+                code: "TRR1_1017",
+                title: "Tập hợp 01",
+                statement: "Xét tập hợp S gồm n số nguyên dương đầu tiên {1, 2, ..., n}. Mỗi tập con A của S được biểu diễn bởi xâu nhị phân X độ dài n (X[i] = 1 ⇔ i ∈ A, với i = 1..n). Cho trước hai tập con A và B của S. Hãy xác định số phần tử và liệt kê các phần tử của tập hợp A ∪ B theo thứ tự tăng dần.",
+                inputSpec: "Dòng đầu chứa số nguyên dương n <= 1000.\nHai dòng tiếp theo mỗi dòng chứa một xâu nhị phân độ dài n biểu diễn tập A và tập B.",
+                outputSpec: "Dòng đầu ghi số phần tử của A ∪ B.\nNếu số phần tử > 0, dòng thứ hai ghi các phần tử của A ∪ B theo thứ tự tăng dần, cách nhau bởi dấu cách.",
+                sampleIn: "5\n10100\n01101",
+                sampleOut: "4\n1 2 3 5",
+                analysis: [
+                    "<b>Bước 1 — Hiểu cách lưu xâu nhị phân trong C++:</b> Khi đọc 2 xâu <code>string A, B;</code>, chỉ số trong C++ chạy từ <code>0</code> đến <code>n - 1</code>. Vì vậy, phần tử toán học thứ <code>i + 1</code> sẽ nằm ở vị trí <code>A[i]</code> và <code>B[i]</code>!",
+                    "<b>Bước 2 — Quy tắc Hợp hai tập hợp (A &cup; B):</b> Phần tử <code>i + 1</code> thuộc <code>A &cup; B</code> khi và chỉ khi <code>A[i] == '1' || B[i] == '1'</code> (lưu ý ký tự <code>'1'</code> phải đặt trong dấu nháy đơn!).",
+                    "<b>Bước 3 — Lưu kết quả:</b> Vì đề yêu cầu in <b>số lượng phần tử trước</b> rồi mới in danh sách phần tử sau, ta dùng một mảng hoặc <code>vector&lt;int&gt; res;</code> để lưu các phần tử thỏa mãn khi duyệt <code>i</code> từ <code>0</code> đến <code>n - 1</code> (tự động tăng dần)."
+                ],
+                cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    string A, B;
+    cin >> n >> A >> B; // Nhập độ dài n và 2 xâu nhị phân A, B
+    
+    vector<int> ans;    // Mảng động lưu các phần tử của tập A hợp B
+    
+    // Duyệt chỉ số i từ 0 đến n - 1 (tương ứng phần tử i + 1 của tập S)
+    for (int i = 0; i < n; i++) {
+        // Nếu phần tử (i + 1) thuộc A HOẶC thuộc B
+        if (A[i] == '1' || B[i] == '1') {
+            ans.push_back(i + 1); // Thêm phần tử (i + 1) vào danh sách kết quả
+        }
+    }
+    
+    cout << ans.size() << endl; // Dòng 1: In số lượng phần tử của A U B
+    
+    if (!ans.empty()) {         // Nếu tập hợp khác rỗng (số phần tử > 0)
+        for (int i = 0; i < ans.size(); i++) {
+            cout << ans[i] << " "; // Dòng 2: In từng phần tử theo thứ tự tăng dần
+        }
+        cout << endl;
+    }
+    
+    return 0;
+}`,
+                deepQuiz: [
+                    { q: "Tại sao trong vòng lặp `for (int i = 0; i < n; i++)`, ta lại đẩy `i + 1` vào mảng `ans` chứ không phải `i`?", options: ["Vì chỉ số string trong C++ bắt đầu từ 0, còn tập S đếm phần tử từ 1 đến n", "Vì đề bài yêu cầu cộng thêm 1 vào mỗi phần tử", "Vì phần tử đầu tiên luôn bị bỏ qua", "Vì i chạy từ 1 đến n"], ans: 0, explain: "Ký tự đầu tiên `A[0]` đại diện cho phần tử số `1` của tập S = {1, 2, ..., n}. Do đó vị trí `i` tương ứng với phần tử `i + 1`." },
+                    { q: "Trong điều kiện `if (A[i] == '1' || B[i] == '1')`, nếu viết `A[i] == 1` (không có dấu nháy đơn) thì chuyện gì xảy ra?", options: ["Sai logic hoàn toàn vì ký tự '1' có mã ASCII là 49, khác với số nguyên 1", "Chương trình vẫn chạy đúng bình thường", "Trình biên dịch báo lỗi cú pháp", "Tự động chuyển '1' thành số 1"], ans: 0, explain: "Mỗi phần tử `A[i]` của `string` có kiểu `char` (ký tự). Ký tự `'1'` có mã ASCII bằng 49. So sánh `A[i] == 1` sẽ luôn cho kết quả sai!" },
+                    { q: "Nếu Input là `4`, `0000`, `0000` (hai tập rỗng), chương trình sẽ in ra những gì?", options: ["Chỉ in ra duy nhất số 0 trên dòng đầu tiên", "In ra số 0 và một dòng trống chứa dấu cách", "Không in ra gì cả", "In ra 0 và -1"], ans: 0, explain: "Đề bài quy định: 'Nếu số phần tử lớn hơn 0, dòng thứ hai ghi các phần tử...'. Nhờ câu lệnh `if (!ans.empty())`, khi tập rỗng chương trình chỉ in `0` và không in thừa dòng thứ hai." },
+                    { q: "Tại sao các phần tử in ra ở dòng thứ hai tự động có thứ tự tăng dần mà không cần gọi hàm sắp xếp `sort()`?", options: ["Vì vòng lặp `i` duyệt tăng dần từ 0 đến n - 1 nên `i + 1` được thêm vào theo thứ tự tăng dần", "Vì `vector<int>` tự động sắp xếp mọi phần tử", "Vì xâu nhị phân luôn được sắp xếp sẵn", "Vì phép toán hợp luôn tạo số tăng dần"], ans: 0, explain: "Ta duyệt `i` từ `0, 1, 2, ..., n-1`, do đó các giá trị `i + 1` được `push_back` vào `ans` đã tăng dần sẵn từ 1 đến n." },
+                    { q: "Nếu đề bài đổi yêu cầu từ Hợp (A ∪ B) sang Giao (A ∩ B), ta chỉ cần sửa dấu `||` thành toán tử nào?", options: ["&&", "^", "!=", "=="], ans: 0, explain: "Giao của hai tập hợp gồm các phần tử thuộc cả A VÀ B, tương ứng toán tử logic `&&`." },
+                    { q: "Kiểu dữ liệu `vector<int> ans;` trong C++ có ưu điểm gì so với mảng tĩnh `int ans[1005];`?", options: ["Tự động quản lý kích thước và có sẵn hàm `ans.size()` trả về số lượng phần tử hiện có", "Chạy nhanh hơn mảng tĩnh 100 lần", "Không tốn bộ nhớ RAM", "Tự động loại bỏ phần tử trùng nhau"], ans: 0, explain: "`vector` là mảng động chuẩn của thư viện STL C++, giúp thêm phần tử dễ dàng bằng `push_back()` và biết ngay kích thước qua `.size()`." },
+                    { q: "Với n = 1000, độ phức tạp thời gian của đoạn code TRR1_1017 là bao nhiêu?", options: ["O(n)", "O(n^2)", "O(2^n)", "O(1)"], ans: 0, explain: "Chương trình chỉ duyệt qua xâu độ dài n đúng 1 vòng lặp đơn từ 0 đến n - 1 nên độ phức tạp là O(n)." },
+                    { q: "Nếu Input là `3`, `111`, `010`, kết quả in ra là gì?", options: ["3 và dòng dưới là 1 2 3", "1 và dòng dưới là 2", "2 và dòng dưới là 1 3", "3 và dòng dưới là 0 1 2"], ans: 0, explain: "A = {1, 2, 3}, B = {2}. Hợp A ∪ B = {1, 2, 3} có 3 phần tử." },
+                    { q: "Trong C++, lệnh `ans.empty()` trả về `true` khi nào?", options: ["Khi vector `ans` không chứa phần tử nào (ans.size() == 0)", "Khi vector `ans` đầy bộ nhớ", "Khi tất cả phần tử của `ans` bằng 0", "Khi chưa khai báo `ans`"], ans: 0, explain: "`.empty()` kiểm tra container có rỗng hay không. Dấu `!` phía trước (`!ans.empty()`) nghĩa là 'không rỗng'." },
+                    { q: "Nếu xâu A và B có độ dài lên tới 10^6 thì code trên có chạy qua trong 1 giây không?", options: ["Có, vì O(10^6) chỉ mất khoảng 0.01 giây", "Không, vì n <= 1000 mới chạy được", "Bị tràn bộ nhớ string", "Lỗi thời gian chạy TLE"], ans: 0, explain: "`string` và `vector` trong C++ xử lý 10^6 phần tử cực kỳ nhẹ nhàng trong khoảng 0.01 - 0.02 giây." }
+                ]
+            },
+            {
+                code: "TRR1_1018",
+                title: "Tập hợp 02",
+                statement: "Xét tập hợp S gồm n số nguyên dương đầu tiên {1, 2, ..., n}. Mỗi tập con A của S được biểu diễn bởi xâu nhị phân X độ dài n (X[i] = 1 ⇔ i ∈ A). Cho trước hai tập con A và B của S. Hãy xác định số phần tử và liệt kê các phần tử của tập hợp hiệu A \\ B theo thứ tự tăng dần.",
+                inputSpec: "Dòng đầu chứa số nguyên dương n <= 1000.\nHai dòng tiếp theo chứa hai xâu nhị phân biểu diễn tập A và tập B.",
+                outputSpec: "Dòng đầu ghi số phần tử của A \\ B.\nNếu số phần tử > 0, dòng thứ hai ghi các phần tử theo thứ tự tăng dần.",
+                sampleIn: "5\n10110\n01101",
+                sampleOut: "2\n1 4",
+                analysis: [
+                    "<b>Bước 1 — Định nghĩa Hiệu hai tập hợp (A \\ B):</b> Phần tử <code>x &isin; A \\ B</code> khi và chỉ khi <code>x &isin; A</code> <b>VÀ</b> <code>x &notin; B</code>.",
+                    "<b>Bước 2 — Chuyển sang điều kiện trên xâu nhị phân:</b> Tại vị trí chỉ số <code>i</code> (tương ứng số <code>i + 1</code>), điều kiện là <code>A[i] == '1' &amp;&amp; B[i] == '0'</code>.",
+                    "<b>Bước 3 — Lưu ý tính không giao hoán:</b> <code>A \\ B</code> khác hoàn toàn <code>B \\ A</code>! Ví dụ ở test mẫu, phần tử <code>2</code> và <code>5</code> thuộc B nhưng không thuộc A nên nằm ở <code>B \\ A</code> chứ không nằm ở <code>A \\ B</code>."
+                ],
+                cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    string A, B;
+    cin >> n >> A >> B; // Đọc n và hai xâu nhị phân A, B
+    
+    vector<int> ans;    // Lưu các phần tử thuộc A \ B
+    
+    for (int i = 0; i < n; i++) {
+        // Phần tử (i + 1) thuộc A \ B <=> thuộc A ('1') và KHÔNG thuộc B ('0')
+        if (A[i] == '1' && B[i] == '0') {
+            ans.push_back(i + 1);
+        }
+    }
+    
+    cout << ans.size() << endl; // In số lượng phần tử
+    if (!ans.empty()) {
+        for (int x : ans) {     // Vòng lặp range-based for: duyệt từng phần tử x trong ans
+            cout << x << " ";
+        }
+        cout << endl;
+    }
+    
+    return 0;
+}`,
+                deepQuiz: [
+                    { q: "Điều kiện cốt lõi để phần tử thứ `i + 1` thuộc tập hiệu `A \\ B` là gì?", options: ["A[i] == '1' && B[i] == '0'", "A[i] == '0' && B[i] == '1'", "A[i] != B[i]", "A[i] == '1' || B[i] == '0'"], ans: 0, explain: "A \\ B là tập các phần tử có mặt trong A (`A[i] == '1'`) nhưng vắng mặt trong B (`B[i] == '0'`)." },
+                    { q: "Nếu dùng điều kiện `A[i] != B[i]` thì ta đang tính phép toán tập hợp nào?", options: ["Hiệu đối xứng (A \\ B) ∪ (B \\ A)", "Hiệu A \\ B", "Giao A ∩ B", "Phần bù của A"], ans: 0, explain: "`A[i] != B[i]` sẽ lấy cả trường hợp (A='1', B='0') lẫn (A='0', B='1'), đó là phép hiệu đối xứng (XOR)." },
+                    { q: "Nếu tập A là tập con của tập B (A ⊆ B), kết quả của bài TRR1_1018 sẽ luôn là gì?", options: ["Dòng đầu in 0, không có dòng thứ hai", "In ra toàn bộ phần tử của B", "In ra các phần tử của B \\ A", "Lỗi chạy chương trình"], ans: 0, explain: "Khi A ⊆ B, mọi phần tử của A đều nằm trong B nên A \\ B = ∅ (0 phần tử)." },
+                    { q: "Trong đoạn code mẫu trên, cú pháp `for (int x : ans)` có ý nghĩa gì?", options: ["Duyệt lần lượt từng giá trị phần tử x bên trong vector ans từ đầu đến cuối", "Duyệt chỉ số từ 0 đến ans", "Đếm số phần tử của ans", "Sắp xếp vector ans"], ans: 0, explain: "Đây là vòng lặp `range-based for` hiện đại trong C++11 trở lên, giúp đọc code cực gọn: biến `x` lần lượt nhận giá trị từng phần tử của `ans`." },
+                    { q: "Cho n = 4, A = \"1100\", B = \"0011\". Kết quả của A \\ B là gì?", options: ["2 và dòng dưới là 1 2", "2 và dòng dưới là 3 4", "0", "4 và dòng dưới là 1 2 3 4"], ans: 0, explain: "A = {1, 2}, B = {3, 4}. Hai tập rời nhau nên A \\ B = A = {1, 2}." },
+                    { q: "Nếu đề bài yêu cầu tính phần bù của tập A trong S (ký hiệu S \\ A), điều kiện trong vòng lặp sẽ là gì?", options: ["A[i] == '0'", "A[i] == '1'", "A[i] != '0'", "i % 2 == 0"], ans: 0, explain: "Phần bù của A trong S là tập các phần tử thuộc S nhưng không thuộc A, tức là các vị trí có `A[i] == '0'`." },
+                    { q: "Nếu đề bài cho trước A và B dạng liệt kê phần tử thay vì xâu nhị phân, làm sao để chuyển về cách làm xâu/mảng đánh dấu này?", options: ["Tạo mảng `bool inA[1005] = {false}, inB[1005] = {false};` và đánh dấu `true` cho các phần tử nhập vào", "Không thể chuyển được", "Phải dùng đệ quy quay lui", "Dùng hàm pow()"], ans: 0, explain: "Mảng đánh dấu `bool` chính là bản chất của xâu nhị phân biểu diễn tập hợp!" },
+                    { q: "Với n = 6, A = \"101010\", B = \"101010\", số phần tử của A \\ B là bao nhiêu?", options: ["0", "3", "6", "1"], ans: 0, explain: "Hai tập hợp bằng nhau nên hiệu của chúng là tập rỗng (0 phần tử)." },
+                    { q: "Nếu người dùng nhập nhầm A = \"101\" (độ dài 3) trong khi n = 5, vòng lặp `for (int i = 0; i < n; i++)` sẽ gặp lỗi gì?", options: ["Truy cập ngoài vùng nhớ chuỗi (Out of bounds) khi i = 3, 4", "Tự động điền thêm số 0 vào cuối A", "Báo lỗi biên dịch", "In ra -1"], ans: 0, explain: "Trong đề thi PTIT dữ liệu luôn chuẩn độ dài n, nhưng bạn cần hiểu rõ chỉ số hợp lệ của chuỗi độ dài L luôn là từ `0` đến `L - 1`." },
+                    { q: "Độ phức tạp thời gian của bài TRR1_1018 là:", options: ["O(n)", "O(n log n)", "O(n^2)", "O(1)"], ans: 0, explain: "Chỉ có 1 vòng lặp chạy n lần nên độ phức tạp tuyến tính O(n)." }
+                ]
+            }
+        ]
+    };
+
+    // =========================================================================
+    // KHO DỮ LIỆU CHƯƠNG 2: NGUYÊN LÝ ĐẾM, TRUY HỒI & XÂU NHỊ PHÂN (ĐẦY ĐỦ)
+    // =========================================================================
+    const CH2_DATA = {
+        id: 2,
+        day: 1,
+        title: "Chương 2 — Nguyên lý đếm, Hệ thức truy hồi & Xâu nhị phân cơ bản",
+        subtitle: "Làm chủ Nguyên lý cộng/nhân/bù trừ/Dirichlet & Kỹ thuật vét cạn vòng lặp trong C++",
+        theory: `
+            <div class="space-y-8">
+                <!-- PHẦN 1: C++ CHO BÀI TOÁN ĐẾM -->
+                <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-lg">PHẦN A</span>
+                        <h3 class="font-extrabold text-lg text-blue-950">Kỹ Thuật C++ Chuyên Trị Bài Toán Đếm & Vét Cạn</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-blue-100 space-y-2">
+                            <h4 class="font-bold text-sm text-blue-800">1. Hàm tự viết & Hàm toán học có sẵn</h4>
+                            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                <li><b>Tìm Ước chung lớn nhất (UCLN):</b> Dùng ngay hàm có sẵn <code class="bg-slate-100 px-1 font-bold text-red-600">__gcd(a, b)</code> (có 2 dấu gạch dưới phía trước). Hai số <code>a, b</code> tối giản khi <code class="bg-slate-100 px-1 font-bold">__gcd(a, b) == 1</code>.</li>
+                                <li><b>Hàm kiểm tra tính chất (trả về bool):</b> Tách phần kiểm tra (ví dụ kiểm tra xâu đối xứng, kiểm tra số chia hết) ra thành một hàm <code>bool check(...)</code> riêng giúp code sạch và không bao giờ nhầm biến.</li>
+                                <li><b>Biến đếm <code>long long cnt = 0;</code>:</b> Luôn đặt kiểu <code>long long</code> cho biến đếm kết quả.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-blue-100 space-y-2">
+                            <h4 class="font-bold text-sm text-blue-800">2. Vòng lặp lồng nhau & Duyệt chữ số</h4>
+                            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                <li><b>Duyệt cặp số <code>(i, j)</code> với <code>i &lt; j</code>:</b><br>
+                                    <code>for (int i = 1; i &lt;= n; i++)</code><br>
+                                    <code>&nbsp;&nbsp;for (int j = i + 1; j &lt;= n; j++)</code></li>
+                                <li><b>Tách từng chữ số của số nguyên <code>x</code>:</b><br>
+                                    Dùng vòng lặp <code>while (x &gt; 0) { int d = x % 10; x /= 10; }</code> để lấy chữ số cuối cùng <code>d</code> và cắt bỏ nó đi.</li>
+                                <li><b>Kiểm tra xâu đối xứng (Palindrome):</b> Duyệt <code>i</code> từ <code>0</code> đến <code>n/2 - 1</code>, nếu tồn tại <code>s[i] != s[n - 1 - i]</code> thì không đối xứng.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHẦN 2: TOÁN RỜI RẠC 1 CHƯƠNG 2 -->
+                <div class="bg-red-50/70 border border-red-200 rounded-2xl p-5 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-red-700 text-white text-xs font-bold px-2.5 py-1 rounded-lg">PHẦN B</span>
+                        <h3 class="font-extrabold text-lg text-red-950">Nguyên Lý Đếm, Truy Hồi & Nguyên Lý Dirichlet (Slide PTIT)</h3>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-red-100 space-y-2">
+                            <h4 class="font-bold text-sm text-red-800">1. Bốn trụ cột đếm cơ bản</h4>
+                            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                <li><b>Nguyên lý cộng:</b> Công việc chia làm các phương án <i>rời nhau</i> (làm cách này thì thôi cách kia) &rarr; Cộng số cách.</li>
+                                <li><b>Nguyên lý nhân:</b> Công việc chia làm nhiều <i>giai đoạn liên tiếp</i> (bước 1 xong mới đến bước 2) &rarr; Nhân số cách.</li>
+                                <li><b>Nguyên lý bù trừ:</b> <code>|A &cup; B| = |A| + |B| - |A &cap; B|</code>. Dùng đếm số chia hết cho A hoặc B trong đoạn <code>[1..N]</code>.</li>
+                                <li><b>Chỉnh hợp vs Tổ hợp:</b> Có phân biệt thứ tự dùng <b>Chỉnh hợp A(n, k) = n!/(n-k)!</b>; không phân biệt thứ tự dùng <b>Tổ hợp C(n, k) = n! / (k!(n-k)!)</b>.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-red-100 space-y-2">
+                            <h4 class="font-bold text-sm text-red-800">2. Hệ thức truy hồi & Nguyên lý Dirichlet</h4>
+                            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4">
+                                <li><b>Hệ thức truy hồi:</b> Biểu diễn <code>a<sub>n</sub></code> qua các số hạng trước (VD: Số xâu nhị phân độ dài <code>n</code> không có hai số 0 đứng cạnh nhau thỏa mãn <code>F<sub>n</sub> = F<sub>n-1</sub> + F<sub>n-2</sub></code> với <code>F<sub>1</sub>=2, F<sub>2</sub>=3</code>).</li>
+                                <li><b>Nguyên lý Dirichlet (Chuồng bồ câu):</b> Nhốt <code>N</code> con thỏ vào <code>K</code> chuồng, chắc chắn có ít nhất 1 chuồng chứa từ <b class="text-red-700">&lceil;N / K&rceil;</b> con thỏ trở lên (phép chia làm tròn lên: <code>(N + K - 1) / K</code>).</li>
+                                <li><b>Bài toán ngược Dirichlet:</b> Muốn chắc chắn có ít nhất <code>M</code> con thỏ cùng 1 chuồng trong <code>K</code> chuồng, cần tối thiểu <b class="text-red-700">K &times; (M - 1) + 1</b> con thỏ.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `,
+        // 30 CÂU TRẮC NGHIỆM CHƯƠNG 2 SOẠN THỦ CÔNG ĐỘC LẬP
+        mcqs: [
+            {
+                q: "Có bao nhiêu số nguyên dương có 5 chữ số, không chứa chữ số 1 và không có hai chữ số nào giống nhau? (Ví dụ 3 - Slide Nguyên lý nhân PTIT)",
+                options: ["8 × 8 × 7 × 6 × 5 = 13440", "9 × 8 × 7 × 6 × 5 = 15120", "8 × 9 × 8 × 7 × 6 = 24192", "9^5 = 59049"],
+                ans: 0,
+                explain: "Tập chữ số được dùng là {0, 2, 3, 4, 5, 6, 7, 8, 9} (gồm 9 chữ số vì bỏ số 1). Chữ số đầu tiên phải khác 0 nên có 8 cách chọn. Chữ số thứ 2 khác chữ số đầu (nhưng được lấy số 0) nên có 8 cách. Các chữ số thứ 3, 4, 5 lần lượt có 7, 6, 5 cách. Tổng cộng: 8 × 8 × 7 × 6 × 5 = 13440."
+            },
+            {
+                q: "Có bao nhiêu số nguyên dương từ 1 đến 1000 chia hết cho 3 hoặc chia hết cho 5?",
+                options: ["467", "533", "400", "466"],
+                ans: 0,
+                explain: "Số bội của 3 là floor(1000/3) = 333. Số bội của 5 là floor(1000/5) = 200. Số bội của cả 3 và 5 (bội của 15) là floor(1000/15) = 66. Theo nguyên lý bù trừ: 333 + 200 - 66 = 467."
+            },
+            {
+                q: "Một nhóm có 6 bạn nam và 4 bạn nữ xếp thành một hàng ngang để chụp ảnh. Có bao nhiêu cách xếp sao cho tất cả các bạn nữ luôn đứng cạnh nhau?",
+                options: ["7! × 4! = 120960", "10! = 3628800", "6! × 4! = 17280", "C(10, 4) × 6!"],
+                ans: 0,
+                explain: "Buộc 4 bạn nữ thành 1 'khối' duy nhất. Khi đó ta xếp 6 bạn nam và 1 khối nữ (tổng 7 phần tử) có 7! cách. Bên trong khối nữ, 4 bạn nữ hoán vị cho nhau có 4! cách. Theo nguyên lý nhân: 7! × 4! = 120960."
+            },
+            {
+                q: "Có bao nhiêu đơn ánh (hàm 1-1) đi từ tập A có 3 phần tử vào tập B có 5 phần tử?",
+                options: ["A(5, 3) = 5 × 4 × 3 = 60", "5^3 = 125", "3^5 = 243", "C(5, 3) = 10"],
+                ans: 0,
+                explain: "Hàm f: A -> B là đơn ánh khi các phần tử khác nhau của A phải có ảnh khác nhau trong B. Phần tử thứ 1 của A có 5 lựa chọn, phần tử thứ 2 có 4 lựa chọn, phần tử thứ 3 có 3 lựa chọn => 5 × 4 × 3 = 60."
+            },
+            {
+                q: "Tổng số hàm số bất kỳ (không cần đơn ánh) đi từ tập A có 3 phần tử vào tập B có 5 phần tử là:",
+                options: ["5^3 = 125", "3^5 = 243", "60", "15"],
+                ans: 0,
+                explain: "Mỗi phần tử trong 3 phần tử của A đều có 5 cách chọn ảnh trong B. Theo nguyên lý nhân: 5 × 5 × 5 = 5^3 = 125."
+            },
+            {
+                q: "Trong một lớp học có 45 sinh viên. Theo nguyên lý Dirichlet, chắc chắn có ít nhất bao nhiêu sinh viên sinh cùng một tháng trong năm?",
+                options: ["4", "3", "5", "2"],
+                ans: 0,
+                explain: "Có N = 45 sinh viên (thỏ) và K = 12 tháng (chuồng). Áp dụng công thức làm tròn lên: ceil(45 / 12) = 4 sinh viên."
+            },
+            {
+                q: "Trong một hộp có 10 bi đỏ, 12 bi xanh và 15 bi vàng. Phải lấy ra ngẫu nhiên ít nhất bao nhiêu viên bi (không nhìn) để chắc chắn có được ít nhất 4 viên bi cùng màu?",
+                options: ["10", "13", "9", "4"],
+                ans: 0,
+                explain: "Áp dụng bài toán ngược Dirichlet với K = 3 màu (3 chuồng) và muốn có M = 4 viên cùng màu: Trường hợp xui xẻo nhất là lấy mỗi màu 3 viên (3 × 3 = 9 viên). Chỉ cần lấy thêm 1 viên nữa (tổng 10 viên) chắc chắn có 4 viên cùng màu."
+            },
+            {
+                q: "Có bao nhiêu xâu nhị phân độ dài 8 bắt đầu bằng '10' hoặc kết thúc bằng '01'?",
+                options: ["112", "128", "96", "64"],
+                ans: 0,
+                explain: "Số xâu bắt đầu bằng '10' (6 bit sau tự do): 2^6 = 64. Số xâu kết thúc bằng '01' (6 bit đầu tự do): 2^6 = 64. Số xâu vừa bắt đầu bằng '10' vừa kết thúc bằng '01' (4 bit giữa tự do): 2^4 = 16. Theo nguyên lý bù trừ: 64 + 64 - 16 = 112."
+            },
+            {
+                q: "Gọi a_n là số xâu nhị phân độ dài n KHÔNG chứa hai bit 0 đứng cạnh nhau. Giá trị của a_5 là bao nhiêu?",
+                options: ["13", "8", "21", "16"],
+                ans: 0,
+                explain: "Hệ thức truy hồi: a_n = a_{n-1} + a_{n-2}. Ta có a_1 = 2 ('0','1'), a_2 = 3 ('01','10','11'), a_3 = 2 + 3 = 5, a_4 = 3 + 5 = 8, a_5 = 5 + 8 = 13."
+            },
+            {
+                q: "Có bao nhiêu cách sắp xếp các chữ cái của từ \"MATHEMATICS\" (11 chữ cái, gồm 2 chữ M, 2 chữ A, 2 chữ T và 5 chữ cái khác nhau)?",
+                options: ["11! / (2! × 2! × 2!)", "11!", "11! / 6!", "C(11, 6)"],
+                ans: 0,
+                explain: "Đây là hoán vị lặp của 11 phần tử trong đó M lặp 2 lần, A lặp 2 lần, T lặp 2 lần. Công thức là 11! / (2! × 2! × 2!)."
+            },
+            {
+                q: "Trên lưới ô vuông kích thước 4 × 4 (gồm 4 hàng, 4 cột các ô đơn vị), có tổng cộng bao nhiêu hình vuông các kích cỡ (1×1, 2×2, 3×3, 4×4)?",
+                options: ["30", "16", "20", "100"],
+                ans: 0,
+                explain: "Số hình vuông kích thước k×k trên lưới n×n là (n - k + 1)^2. Với n = 4: 4^2 + 3^2 + 2^2 + 1^2 = 16 + 9 + 4 + 1 = 30."
+            },
+            {
+                q: "Trên lưới ô vuông kích thước 3 × 4 (3 hàng, 4 cột), có tổng cộng bao nhiêu hình vuông các kích cỡ?",
+                options: ["20", "12", "18", "24"],
+                ans: 0,
+                explain: "Số hình vuông 1×1 là 3 × 4 = 12. Số hình vuông 2×2 là 2 × 3 = 6. Số hình vuông 3×3 là 1 × 2 = 2. Tổng cộng: 12 + 6 + 2 = 20."
+            },
+            {
+                q: "Giá trị của biến `S` sau khi thực hiện đoạn chương trình C++ sau là bao nhiêu? (Ví dụ 1 & 2 - Slide PTIT)\nint S = 0;\nfor (int i = 1; i <= 4; i++) S++;\nfor (int j = 1; j <= 5; j++) S++;",
+                options: ["9", "20", "5", "4"],
+                ans: 0,
+                explain: "Hai vòng lặp chạy nối tiếp nhau độc lập (Nguyên lý cộng): vòng 1 tăng S lên 4 lần, vòng 2 tăng S lên 5 lần => S = 4 + 5 = 9."
+            },
+            {
+                q: "Giá trị của `S` sau đoạn code C++ sau là bao nhiêu?\nint S = 0;\nfor (int i = 1; i <= 4; i++)\n  for (int j = 1; j <= 5; j++) S++;",
+                options: ["20", "9", "15", "25"],
+                ans: 0,
+                explain: "Hai vòng lặp lồng nhau (Nguyên lý nhân): với mỗi giá trị của i (4 lần), j chạy 5 lần => S = 4 × 5 = 20."
+            },
+            {
+                q: "Trong C++, hàm `__gcd(24, 36)` trả về giá trị bao nhiêu?",
+                options: ["12", "72", "6", "1"],
+                ans: 0,
+                explain: "Hàm `__gcd(a, b)` trả về Ước chung lớn nhất của a và b. UCLN(24, 36) = 12."
+            },
+            {
+                q: "Một số nguyên tố p lớn hơn 3 khi chia cho 6 chỉ có thể có số dư là bao nhiêu?",
+                options: ["1 hoặc 5", "1, 3 hoặc 5", "2 hoặc 4", "1, 2, 4 hoặc 5"],
+                ans: 0,
+                explain: "Nếu chia 6 dư 0, 2, 4 thì số đó chia hết cho 2; nếu dư 3 thì chia hết cho 3. Vì p là số nguyên tố > 3 nên p chỉ có thể có dạng 6k + 1 hoặc 6k + 5."
+            },
+            {
+                q: "Có bao nhiêu phân số tối giản nhỏ hơn 1 có tử số và mẫu số đều là các số nguyên dương không vượt quá 5?",
+                options: ["9", "10", "15", "7"],
+                ans: 0,
+                explain: "Liệt kê tử số a < mẫu số b <= 5 với gcd(a, b) = 1: b=2 có 1/2 (1); b=3 có 1/3, 2/3 (2); b=4 có 1/4, 3/4 (2, loại 2/4); b=5 có 1/5, 2/5, 3/5, 4/5 (4). Tổng: 1 + 2 + 2 + 4 = 9 phân số."
+            },
+            {
+                q: "Cho một đa giác lồi 10 đỉnh. Số đường chéo của đa giác lồi này là:",
+                options: ["35", "45", "90", "25"],
+                ans: 0,
+                explain: "Cứ nối 2 đỉnh bất kỳ trong 10 đỉnh ta được một đoạn thẳng (gồm cạnh hoặc đường chéo), có C(10, 2) = 45 đoạn. Trừ đi 10 cạnh của đa giác, số đường chéo là 45 - 10 = 35."
+            },
+            {
+                q: "Nghiệm tổng quát của hệ thức truy hồi tuyến tính thuần nhất a_n = 5a_{n-1} - 6a_{n-2} có dạng nào sau đây?",
+                options: ["a_n = c1 * 2^n + c2 * 3^n", "a_n = c1 * (-2)^n + c2 * (-3)^n", "a_n = (c1 + c2*n) * 2^n", "a_n = c1 * 5^n + c2 * 6^n"],
+                ans: 0,
+                explain: "Phương trình đặc trưng: r^2 - 5r + 6 = 0 có hai nghiệm phân biệt r1 = 2 và r2 = 3. Do đó nghiệm tổng quát là a_n = c1 * 2^n + c2 * 3^n."
+            },
+            {
+                q: "Nếu phương trình đặc trưng của một hệ thức truy hồi bậc 2 có nghiệm kép r = 3, nghiệm tổng quát a_n có dạng gì?",
+                options: ["a_n = (c1 + c2 * n) * 3^n", "a_n = c1 * 3^n", "a_n = c1 * 3^n + c2 * (-3)^n", "a_n = c1 * n^3"],
+                ans: 0,
+                explain: "Theo lý thuyết giải hệ thức truy hồi (Slide Chương 2 PTIT), khi phương trình đặc trưng có nghiệm kép r, nghiệm tổng quát có dạng a_n = (c1 + c2 * n) * r^n."
+            },
+            {
+                q: "Cho đoạn code C++:\nint cnt = 0;\nfor (int i = 1; i <= 3; i++)\n  for (int j = i + 1; j <= 4; j++) cnt++;\ncout << cnt;\nGiá trị in ra là:",
+                options: ["6", "12", "9", "4"],
+                ans: 0,
+                explain: "Khi i=1: j chạy 2,3,4 (3 lần). Khi i=2: j chạy 3,4 (2 lần). Khi i=3: j chạy 4 (1 lần). Tổng cộng 3 + 2 + 1 = 6."
+            },
+            {
+                q: "Số xâu nhị phân đối xứng (Palindrome) độ dài n = 7 là bao nhiêu?",
+                options: ["16", "128", "8", "32"],
+                ans: 0,
+                explain: "Xâu đối xứng độ dài 7 có dạng b1 b2 b3 b4 b3 b2 b1. Chỉ cần chọn tự do 4 bit đầu (b1, b2, b3, b4) thì 3 bit cuối tự động xác định. Vậy có 2^4 = 16 xâu."
+            },
+            {
+                q: "Số xâu nhị phân đối xứng độ dài n = 8 là bao nhiêu?",
+                options: ["16", "256", "32", "8"],
+                ans: 0,
+                explain: "Xâu đối xứng độ dài 8 có dạng b1 b2 b3 b4 b4 b3 b2 b1. Ta cũng chỉ cần chọn tự do 4 bit đầu nên có 2^4 = 16 xâu (công thức tổng quát: 2^ceil(n/2))."
+            },
+            {
+                q: "Có 5 quyển sách Toán khác nhau và 4 quyển sách Tin khác nhau. Có bao nhiêu cách chọn ra 1 quyển sách để đọc?",
+                options: ["9", "20", "5^4", "C(9, 2)"],
+                ans: 0,
+                explain: "Áp dụng Nguyên lý cộng: Chọn sách Toán (5 cách) HOẶC chọn sách Tin (4 cách) => 5 + 4 = 9 cách."
+            },
+            {
+                q: "Có 5 quyển sách Toán khác nhau và 4 quyển sách Tin khác nhau. Có bao nhiêu cách chọn ra một cặp gồm 1 sách Toán và 1 sách Tin?",
+                options: ["20", "9", "36", "10"],
+                ans: 0,
+                explain: "Áp dụng Nguyên lý nhân: Chọn 1 sách Toán (5 cách) VÀ chọn 1 sách Tin (4 cách) => 5 × 4 = 20 cách."
+            },
+            {
+                q: "Một mật khẩu gồm 4 chữ số (từ 0 đến 9). Có bao nhiêu mật khẩu chứa ít nhất một chữ số chẵn?",
+                options: ["10000 - 625 = 9375", "5000", "10000 - 256 = 9744", "4 × 5 × 10^3"],
+                ans: 0,
+                explain: "Dùng phương pháp phần bù: Tổng số mật khẩu 4 chữ số là 10^4 = 10000. Số mật khẩu toàn chữ số lẻ ({1,3,5,7,9}) là 5^4 = 625. Vậy số mật khẩu có ít nhất 1 chữ số chẵn là 10000 - 625 = 9375."
+            },
+            {
+                q: "Trong một dãy gồm 10 số thực phân biệt bất kỳ, theo định lý Erdős–Szekeres (ứng dụng nguyên lý Dirichlet), luôn tồn tại một dãy con đơn điệu (tăng dần hoặc giảm dần) có độ dài ít nhất là:",
+                options: ["4", "3", "5", "10"],
+                ans: 0,
+                explain: "Theo định lý Erdős–Szekeres: Mọi dãy gồm n^2 + 1 số thực phân biệt luôn chứa dãy con tăng hoặc giảm độ dài n + 1. Với 10 = 3^2 + 1, ta luôn tìm được dãy con đơn điệu độ dài 3 + 1 = 4."
+            },
+            {
+                q: "Trong C++, kiểu dữ liệu nào lưu một ký tự đơn lẻ như `'0'` hoặc `'A'`?",
+                options: ["char", "string", "int", "float"],
+                ans: 0,
+                explain: "Kiểu `char` lưu 1 ký tự duy nhất đặt trong nháy đơn `' '`. Kiểu `string` lưu chuỗi nhiều ký tự đặt trong nháy kép `\" \"`."
+            },
+            {
+                q: "Khai báo mảng hai chiều `int a[105][105];` trong C++ dùng để lưu trữ cấu trúc toán học nào?",
+                options: ["Ma trận vuông hoặc lưới ô vuông kích thước tối đa 105 × 105", "Một dãy số có 105 phần tử", "Hai mảng một chiều độc lập", "Một xâu nhị phân độ dài 105"],
+                ans: 0,
+                explain: "Mảng 2 chiều `a[i][j]` biểu diễn phần tử ở hàng `i`, cột `j` của một ma trận hoặc lưới ô vuông."
+            },
+            {
+                q: "Cho số nguyên n = 1234. Sau khi thực hiện `n /= 10; cout << n % 10;`, kết quả in ra là:",
+                options: ["3", "4", "2", "1"],
+                ans: 0,
+                explain: "Lệnh `n /= 10` chia nguyên cho 10 nên n trở thành 123. Sau đó `n % 10` lấy chữ số hàng đơn vị của 123 là 3."
+            }
+        ],
+        // 6 BÀI TẬP CODE CHƯƠNG 2 (MỖI BÀI 10 CÂU TRẮC NGHIỆM HIỂU SÂU = 60 CÂU)
+        problems: [
+            {
+                code: "TRR1_2002",
+                title: "Đếm số 02",
+                statement: "Cho hai số nguyên dương L và R (1 <= L <= R <= 10^6) và hai số nguyên dương a, b. Hãy đếm xem trong đoạn [L, R] có bao nhiêu số nguyên chia hết cho a HOẶC chia hết cho b.",
+                inputSpec: "Một dòng chứa 4 số nguyên dương L, R, a, b (1 <= L <= R <= 10^6; 1 <= a, b <= 10^4).",
+                outputSpec: "Một số nguyên duy nhất là số lượng các số thỏa mãn.",
+                sampleIn: "1 10 2 3",
+                sampleOut: "7",
+                analysis: [
+                    "<b>Cách 1 — Duyệt trực tiếp (Dễ hiểu nhất cho người mất gốc):</b> Vì <code>R &le; 10<sup>6</sup></code>, ta chỉ cần cho vòng lặp <code>i</code> chạy từ <code>L</code> đến <code>R</code>. Nếu <code>i % a == 0 || i % b == 0</code> thì tăng biến đếm <code>cnt++</code>. Chạy mất chưa tới 0.01 giây!",
+                    "<b>Cách 2 — Công thức Nguyên lý bù trừ O(1) (Phòng khi R lên tới 10^18):</b> Số bội của <code>x</code> trong <code>[1..N]</code> là <code>N / x</code>. Ta tính hàm <code>solve(N) = N/a + N/b - N/BCNN(a,b)</code>, sau đó lấy <code>solve(R) - solve(L - 1)</code>."
+                ],
+                cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long L, R, a, b;       // Dùng long long cho an toàn tuyệt đối
+    cin >> L >> R >> a >> b;
+    
+    long long cnt = 0;          // Biến đếm số lượng thỏa mãn
+    // Duyệt từng số nguyên i từ L đến R
+    for (long long i = L; i <= R; i++) {
+        // Kiểm tra i chia hết cho a HOẶC chia hết cho b
+        if (i % a == 0 || i % b == 0) {
+            cnt++;              // Tăng biến đếm lên 1
+        }
+    }
+    
+    cout << cnt << endl;
+    return 0;
+}`,
+                deepQuiz: [
+                    { q: "Trong bài TRR1_2002, nếu dùng vòng lặp `for (long long i = L; i <= R; i++)`, tại sao ta phải dùng `||` (HOẶC) thay vì `&&` (VÀ)?", options: ["Vì đề yêu cầu chia hết cho a HOẶC b; nếu dùng && sẽ chỉ đếm số chia hết cho cả hai", "Vì dấu || chạy nhanh hơn &&", "Vì số nguyên không thể chia hết cho cả a và b", "Do quy tắc của thư viện bits/stdc++.h"], ans: 0, explain: "Toán tử `||` kiểm tra nếu ít nhất một trong hai điều kiện đúng thì tính. Những số chia hết cho cả hai cũng chỉ được duyệt qua 1 lần duy nhất nên không bao giờ bị đếm trùng!" },
+                    { q: "Tại sao khi duyệt vòng lặp trực tiếp từ L đến R, ta KHÔNG cần trừ đi các số chia hết cho cả a và b như công thức bù trừ?", options: ["Vì mỗi số `i` trong đoạn [L, R] chỉ được vòng lặp xét qua đúng 1 lần duy nhất", "Vì máy tính tự động trừ đi", "Vì không có số nào chia hết cho cả a và b", "Vì toán tử `||` tự trừ đi phần giao"], ans: 0, explain: "Khi đếm bằng công thức tập hợp |A| + |B|, phần giao bị cộng 2 lần nên phải trừ. Còn khi duyệt từng phần tử `i` từ L đến R, số 6 (chia hết cho cả 2 và 3) chỉ xuất hiện 1 lần khi i = 6 nên chỉ được cộng 1 lần." },
+                    { q: "Nếu đề bài nâng giới hạn lên `R <= 10^18`, vòng lặp `for` từ L đến R sẽ gặp lỗi gì trên hệ thống chấm PTIT?", options: ["Time Limit Exceeded (TLE - Quá thời gian chạy 1 giây)", "Wrong Answer (Sai đáp án)", "Compile Error (Lỗi biên dịch)", "Memory Limit Exceeded (Tràn bộ nhớ)"], ans: 0, explain: "10^18 bước lặp cần hàng trăm năm để chạy xong, chắc chắn bị TLE. Lúc đó phải dùng công thức bù trừ O(1)." },
+                    { q: "Nếu dùng công thức bù trừ O(1), công thức tính Bội chung nhỏ nhất BCNN(a, b) chuẩn tránh tràn số trong C++ là gì?", options: ["(a / __gcd(a, b)) * b", "(a * b) / __gcd(a, b)", "a * b * __gcd(a, b)", "a + b - __gcd(a, b)"], ans: 0, explain: "Chia trước nhân sau `(a / __gcd(a, b)) * b` giúp tránh tràn số trung gian khi `a * b` vượt quá giới hạn kiểu dữ liệu." },
+                    { q: "Với Input `1 10 2 3`, các số được đếm trong đoạn [1, 10] là những số nào?", options: ["2, 3, 4, 6, 8, 9, 10 (7 số)", "2, 3, 4, 6, 6, 8, 9, 10 (8 số)", "6 (1 số)", "1, 5, 7 (3 số)"], ans: 0, explain: "Các bội của 2 hoặc 3 trong [1..10] là {2, 3, 4, 6, 8, 9, 10}, tổng cộng 7 số." },
+                    { q: "Nếu Input là `5 5 5 10`, kết quả in ra là bao nhiêu?", options: ["1", "0", "2", "5"], ans: 0, explain: "Đoạn [5, 5] chỉ có duy nhất số 5. Vì 5 % 5 == 0 nên biến đếm `cnt` bằng 1." },
+                    { q: "Nếu đề bài yêu cầu đếm số chia hết cho a NHƯNG KHÔNG chia hết cho b, ta sửa điều kiện trong `if` thành gì?", options: ["i % a == 0 && i % b != 0", "i % a == 0 || i % b != 0", "i % a != 0 && i % b == 0", "i % (a - b) == 0"], ans: 0, explain: "Chia hết cho a (`i % a == 0`) VÀ không chia hết cho b (`i % b != 0`)." },
+                    { q: "Nếu `a = 1` và `b = 100`, kết quả của bài toán với đoạn `[L, R]` bất kỳ luôn bằng bao nhiêu?", options: ["R - L + 1", "R - L", "(R - L) / 100", "0"], ans: 0, explain: "Mọi số nguyên đều chia hết cho 1, nên tất cả `R - L + 1` số trong đoạn [L, R] đều thỏa mãn." },
+                    { q: "Trong C++, lệnh `cnt++;` tương đương với câu lệnh nào sau đây?", options: ["cnt = cnt + 1;", "cnt = cnt + 2;", "cnt == 1;", "cnt = 1;"], ans: 0, explain: "`cnt++` là toán tử tăng giá trị của biến `cnt` thêm 1 đơn vị." },
+                    { q: "Độ phức tạp thời gian của đoạn code vòng lặp TRR1_2002 ở trên là:", options: ["O(R - L + 1)", "O(1)", "O(a * b)", "O(log R)"], ans: 0, explain: "Vòng lặp chạy qua đúng `R - L + 1` số nguyên." }
+                ]
+            },
+            {
+                code: "TRR1_2005",
+                title: "Đếm số hình vuông",
+                statement: "Cho một bảng lưới ô vuông kích thước M hàng và N cột (1 <= M, N <= 10^5). Các đường kẻ lưới chia bảng thành M × N ô vuông đơn vị. Hãy đếm tổng số hình vuông có cạnh nằm trên các đường kẻ lưới của bảng đã cho.",
+                inputSpec: "Một dòng duy nhất chứa hai số nguyên dương M và N.",
+                outputSpec: "Một số nguyên duy nhất là tổng số hình vuông đếm được.",
+                sampleIn: "3 4",
+                sampleOut: "20",
+                analysis: [
+                    "<b>Bước 1 — Phân tích kích thước hình vuông:</b> Một hình vuông cạnh <code>k</code> (<code>k &times; k</code> ô đơn vị) chỉ có thể tồn tại nếu <code>k &le; min(M, N)</code>.",
+                    "<b>Bước 2 — Đếm số hình vuông cạnh k:</b> Theo chiều dọc (M hàng), đoạn dài <code>k</code> có <code>M - k + 1</code> cách đặt. Theo chiều ngang (N cột), đoạn dài <code>k</code> có <code>N - k + 1</code> cách đặt. Theo <b>Nguyên lý nhân</b>, số hình vuông cạnh <code>k</code> là <code>(M - k + 1) * (N - k + 1)</code>.",
+                    "<b>Bước 3 — Cộng dồn (Nguyên lý cộng):</b> Cho <code>k</code> chạy từ <code>1</code> đến <code>min(M, N)</code> và cộng dồn kết quả vào biến <code>long long ans</code>."
+                ],
+                cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    long long M, N;
+    cin >> M >> N;
+    
+    long long ans = 0;           // Biến lưu tổng số hình vuông (dùng long long tránh tràn số)
+    long long limit = min(M, N); // Cạnh hình vuông lớn nhất không vượt quá min(M, N)
+    
+    // Duyệt kích thước cạnh k từ 1 đến min(M, N)
+    for (long long k = 1; k <= limit; k++) {
+        // Số hình vuông cạnh k là (M - k + 1) * (N - k + 1)
+        ans += (M - k + 1) * (N - k + 1);
+    }
+    
+    cout << ans << endl;
+    return 0;
+}`,
+                deepQuiz: [
+                    { q: "Tại sao trong bài TRR1_2005 ta BẮT BUỘC dùng kiểu `long long` cho biến `ans`, `M`, `N`?", options: ["Vì khi M = N = 10^5, tổng số hình vuông khoảng 3.3 × 10^14, vượt xa giới hạn 2 × 10^9 của kiểu int", "Vì min(M, N) chỉ nhận long long", "Vì số hình vuông có thể là số thập phân", "Vì vòng lặp for yêu cầu long long"], ans: 0, explain: "Với M = N = 10^5, tổng 1^2 + 2^2 + ... + (10^5)^2 ≈ (10^5)^3 / 3 = 3.33 × 10^14. Kiểu `int` sẽ bị tràn số nghiêm trọng!" },
+                    { q: "Nếu không dùng `min(M, N)` mà cho `k` chạy đến `max(M, N)`, điều gì sẽ xảy ra?", options: ["Khi k > min(M, N), thừa số (M - k + 1) hoặc (N - k + 1) bị âm, làm trừ ngược vào tổng ans và cho kết quả SAI!", "Vẫn cho kết quả đúng vì nhân với 0", "Bị lỗi biên dịch", "Tự động dừng vòng lặp"], ans: 0, explain: "Ví dụ M = 3, N = 4: nếu k = 4 thì (M - k + 1) = 0, nhưng nếu M = 2, N = 4 và k = 4 thì (2 - 4 + 1) * (4 - 4 + 1) = (-1) * 1 = -1, làm giảm sai kết quả!" },
+                    { q: "Với lưới kích thước 2 × 5, tổng số hình vuông đếm được là bao nhiêu?", options: ["14", "10", "15", "12"], ans: 0, explain: "limit = min(2, 5) = 2. Với k = 1: 2 × 5 = 10 hình. Với k = 2: 1 × 4 = 4 hình. Tổng = 10 + 4 = 14." },
+                    { q: "Nếu đề bài hỏi đếm tổng số HÌNH CHỮ NHẬT (bao gồm cả hình vuông) trên lưới M × N, công thức toán học là gì?", options: ["C(M + 1, 2) * C(N + 1, 2) = [M*(M+1)/2] * [N*(N+1)/2]", "M * N", "M^2 + N^2", "(M + 1) * (N + 1)"], ans: 0, explain: "M lưới hàng có M + 1 đường kẻ ngang, N lưới cột có N + 1 đường kẻ dọc. Chọn 2 đường ngang và 2 đường dọc tạo thành 1 hình chữ nhật: C(M+1, 2) × C(N+1, 2)." },
+                    { q: "Lệnh `ans += (M - k + 1) * (N - k + 1);` tương đương với cách viết nào?", options: ["ans = ans + (M - k + 1) * (N - k + 1);", "ans = (M - k + 1) * (N - k + 1);", "ans == ans + (M - k + 1);", "ans = ans * (M - k + 1);"], ans: 0, explain: "Toán tử `+=` cộng giá trị vế phải vào biến ở vế trái." },
+                    { q: "Trên bàn cờ vua chuẩn 8 × 8, có tổng cộng bao nhiêu hình vuông?", options: ["204", "64", "1296", "256"], ans: 0, explain: "1^2 + 2^2 + 3^2 + 4^2 + 5^2 + 6^2 + 7^2 + 8^2 = 8 × 9 × 17 / 6 = 204." },
+                    { q: "Nếu M = 1 và N = 1000, kết quả bài TRR1_2005 là bao nhiêu?", options: ["1000", "1001", "500500", "1"], ans: 0, explain: "min(1, 1000) = 1. Chỉ có hình vuông kích thước 1×1 với số lượng 1 × 1000 = 1000." },
+                    { q: "Độ phức tạp thời gian của thuật toán trên là bao nhiêu?", options: ["O(min(M, N))", "O(M * N)", "O(1)", "O(M + N)"], ans: 0, explain: "Vòng lặp chạy đúng `min(M, N)` bước nên độ phức tạp là O(min(M, N))." },
+                    { q: "Trong C++, hàm `min(M, N)` yêu cầu hai đối số `M` và `N` phải có đặc điểm gì?", options: ["Phải cùng kiểu dữ liệu (ví dụ cả hai cùng là long long hoặc cùng là int)", "Một cái int một cái long long vẫn chạy được", "Chỉ dùng được cho số âm", "Chỉ dùng được trong mảng"], ans: 0, explain: "Trong C++, `std::min(a, b)` yêu cầu `a` và `b` phải giống hệt kiểu dữ liệu nhau, nếu lệch kiểu sẽ báo lỗi biên dịch (Compile Error)." },
+                    { q: "Công thức rút gọn O(1) cho trường hợp bảng vuông N × N là gì?", options: ["N * (N + 1) * (2 * N + 1) / 6", "N * (N + 1) / 2", "N * N * N", "(N * (N + 1) / 2)^2"], ans: 0, explain: "Tổng bình phương từ 1^2 đến N^2 bằng N(N+1)(2N+1)/6." }
+                ]
+            },
+            {
+                code: "TRR1_2009",
+                title: "Đếm phân số",
+                statement: "Cho số nguyên dương N (1 <= N <= 1000). Hãy đếm xem có bao nhiêu phân số tối giản a/b thỏa mãn 0 < a/b < 1 và 1 <= a < b <= N.",
+                inputSpec: "Một dòng duy nhất chứa số nguyên dương N.",
+                outputSpec: "Một số nguyên duy nhất là số lượng phân số tối giản thỏa mãn.",
+                sampleIn: "5",
+                sampleOut: "9",
+                analysis: [
+                    "<b>Bước 1 — Điều kiện của phân số:</b> Phân số <code>a/b</code> lớn hơn 0 và nhỏ hơn 1 nghĩa là <code>1 &le; a &lt; b &le; N</code>.",
+                    "<b>Bước 2 — Điều kiện phân số tối giản:</b> Một phân số <code>a/b</code> là tối giản khi tử số và mẫu số nguyên tố cùng nhau, tức là Ước chung lớn nhất <code>__gcd(a, b) == 1</code>.",
+                    "<b>Bước 3 — Vét cạn bằng 2 vòng lặp lồng nhau:</b> Với <code>N &le; 1000</code>, ta cho <code>b</code> chạy từ <code>2</code> đến <code>N</code>, và <code>a</code> chạy từ <code>1</code> đến <code>b - 1</code>. Số cặp chạy qua chỉ khoảng <code>1000 &times; 1000 / 2 = 500,000</code> cặp — chạy trong 0.005 giây!"
+                ],
+                cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int N;
+    cin >> N;
+    
+    int cnt = 0; // Biến đếm số phân số tối giản
+    
+    // Duyệt mẫu số b từ 2 đến N (vì b > a >= 1 nên b nhỏ nhất là 2)
+    for (int b = 2; b <= N; b++) {
+        // Duyệt tử số a từ 1 đến b - 1 (đảm bảo 0 < a/b < 1)
+        for (int a = 1; a < b; a++) {
+            // Kiểm tra tử và mẫu nguyên tố cùng nhau (UCLN == 1)
+            if (__gcd(a, b) == 1) {
+                cnt++; // Tìm thấy 1 phân số tối giản
+            }
+        }
+    }
+    
+    cout << cnt << endl;
+    return 0;
+}`,
+                deepQuiz: [
+                    { q: "Trong code mẫu TRR1_2009, tại sao vòng lặp ngoài cho `b` bắt đầu từ `2` chứ không phải từ `1`?", options: ["Vì nếu b = 1 thì vòng lặp trong `a < b` (a < 1) không có giá trị a >= 1 nào thỏa mãn", "Vì mẫu số không thể bằng 1", "Vì __gcd(1, 1) bị lỗi", "Để giảm một nửa thời gian chạy"], ans: 0, explain: "Với b = 1, không tồn tại số nguyên dương a nào thỏa mãn 1 <= a < 1, nên bắt đầu từ b = 2 là hợp lý nhất (dù b = 1 cũng không sai)." },
+                    { q: "Điều kiện `a < b` trong vòng lặp trong đảm bảo ràng buộc nào của đề bài?", options: ["Đảm bảo phân số a/b nhỏ hơn hẳn 1 (a/b < 1)", "Đảm bảo phân số tối giản", "Đảm bảo a và b đều chẵn", "Đảm bảo không chia cho 0"], ans: 0, explain: "Với a, b > 0, phân số a/b < 1 khi và chỉ khi tử số a < mẫu số b." },
+                    { q: "Hàm `__gcd(a, b)` nằm trong thư viện chuẩn nào của C++?", options: ["<algorithm> (và đã được bao gồm sẵn trong <bits/stdc++.h>)", "<cmath>", "<cstring>", "<iostream>"], ans: 0, explain: "`__gcd` được định nghĩa trong `<algorithm>`. Nhờ dùng `#include <bits/stdc++.h>` nên ta gọi dùng trực tiếp mà không cần nhớ tên từng thư viện lẻ." },
+                    { q: "Với Input `N = 6`, số lượng phân số tối giản tìm được là bao nhiêu?", options: ["11", "15", "9", "12"], ans: 0, explain: "Với N = 5 đã có 9 phân số. Khi b = 6, các tử số a < 6 nguyên tố cùng nhau với 6 chỉ có a = 1 (1/6) và a = 5 (5/6), thêm 2 phân số nữa => 9 + 2 = 11." },
+                    { q: "Nếu Input là `N = 1`, chương trình in ra kết quả bao nhiêu?", options: ["0", "1", "-1", "Lỗi"], ans: 0, explain: "Khi N = 1, vòng lặp `for (int b = 2; b <= 1; b++)` không chạy lần nào, `cnt` giữ nguyên giá trị 0." },
+                    { q: "Trong toán học rời rạc, số lượng số nguyên dương nhỏ hơn b và nguyên tố cùng nhau với b được gọi là hàm gì?", options: ["Hàm phi Euler φ(b)", "Hàm giai thừa b!", "Hàm tổ hợp C(b, 2)", "Hàm phân hoạch P(b)"], ans: 0, explain: "Với mỗi mẫu số b, số tử số a thỏa mãn 1 <= a < b và gcd(a,b) = 1 chính là giá trị hàm phi Euler φ(b). Đáp số bài toán là tổng φ(2) + φ(3) + ... + φ(N)." },
+                    { q: "Nếu đề bài đổi điều kiện thành `0 < a/b <= 1` (cho phép phân số 1/1), đáp số sẽ thay đổi thế nào so với code gốc?", options: ["Tăng thêm đúng 1 (chính là phân số 1/1, vì 2/2, 3/3... không tối giản)", "Tăng thêm N", "Tăng thêm N - 1", "Không thay đổi"], ans: 0, explain: "Phân số có giá trị bằng 1 có dạng k/k. Trong đó chỉ có duy nhất 1/1 là tối giản (gcd(1,1) = 1), các phân số 2/2, 3/3... đều có gcd > 1." },
+                    { q: "Nếu muốn tự viết hàm tính UCLN bằng thuật toán Euclid thay vì dùng `__gcd`, cách viết nào sau đây là đúng?", options: ["int gcd(int a, int b) { return b == 0 ? a : gcd(b, a % b); }", "int gcd(int a, int b) { return a == 0 ? a : gcd(b, a % b); }", "int gcd(int a, int b) { return a % b; }", "int gcd(int a, int b) { return a / b; }"], ans: 0, explain: "Thuật toán Euclid: UCLN(a, b) = UCLN(b, a % b), dừng lại trả về `a` khi `b == 0`." },
+                    { q: "Độ phức tạp thời gian của đoạn code TRR1_2009 ở trên là:", options: ["O(N^2 * log(N))", "O(N)", "O(N^3)", "O(1)"], ans: 0, explain: "Có khoảng N^2 / 2 cặp (a, b), mỗi cặp gọi hàm `__gcd` mất O(log N) bước chia Euclid => O(N^2 log N)." },
+                    { q: "Tại sao với `a = 1`, điều kiện `__gcd(1, b) == 1` luôn đúng với mọi `b >= 2`?", options: ["Vì ước chung lớn nhất của 1 và mọi số nguyên dương luôn bằng 1", "Vì 1 là số nguyên tố", "Vì b luôn chia hết cho 1", "Vì 1 là số lẻ"], ans: 0, explain: "Số 1 chỉ có duy nhất một ước dương là 1, nên UCLN(1, b) = 1 với mọi b." }
+                ]
+            },
+            {
+                code: "TRR1_2011",
+                title: "Xâu nhị phân 01",
+                statement: "Cho số nguyên dương n (1 <= n <= 20). Hãy đếm số lượng xâu nhị phân độ dài n sao cho trong xâu có chứa đúng K bit 1 (với K cho trước, 0 <= K <= n).",
+                inputSpec: "Một dòng chứa hai số nguyên n và K (1 <= n <= 20, 0 <= K <= n).",
+                outputSpec: "Một số nguyên duy nhất là số lượng xâu nhị phân độ dài n có đúng K bit 1.",
+                sampleIn: "4 2",
+                sampleOut: "6",
+                analysis: [
+                    "<b>Tư duy Toán học (Tổ hợp):</b> Một xâu nhị phân độ dài <code>n</code> có <code>n</code> vị trí. Để tạo ra xâu có đúng <code>K</code> bit <code>1</code>, ta chỉ việc chọn ra <code>K</code> vị trí trong <code>n</code> vị trí để điền số <code>1</code> (các vị trí còn lại điền số <code>0</code>). Số cách chọn chính là Tổ hợp chập <code>K</code> của <code>n</code>: <b>C(n, K)</b>!",
+                    "<b>Cách tính C(n, K) trong C++ không bao giờ tràn số:</b> Không tính <code>n!</code> vì <code>20! = 2.4 &times; 10<sup>18</sup></code> dễ gây tràn. Ta dùng công thức tích dần: <code>res = res * (n - i + 1) / i</code> với <code>i</code> chạy từ <code>1</code> đến <code>K</code>."
+                ],
+                cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+// Hàm tính tổ hợp chập K của n: C(n, K)
+long long nCr(int n, int K) {
+    if (K < 0 || K > n) return 0;
+    if (K > n - K) K = n - K; // Tận dụng tính đối xứng C(n, K) = C(n, n - K) để giảm vòng lặp
+    
+    long long res = 1;
+    for (int i = 1; i <= K; i++) {
+        // Nhân trước chia sau: res luôn chia hết cho i ở mỗi bước!
+        res = res * (n - i + 1) / i;
+    }
+    return res;
+}
+
+int main() {
+    int n, K;
+    cin >> n >> K;
+    cout << nCr(n, K) << endl;
+    return 0;
+}`,
+                deepQuiz: [
+                    { q: "Tại sao trong hàm `nCr(n, K)`, phép chia `/ i` ở dòng `res = res * (n - i + 1) / i;` luôn chia hết mà không bị mất phần thập phân?", options: ["Vì tích của `i` số nguyên liên tiếp luôn chia hết cho `i!`, nên ở bước thứ `i` tích `res * (n - i + 1)` luôn chia hết cho `i`", "Vì `res` tự động làm tròn lên", "Vì `n` luôn chia hết cho `i`", "Vì phép chia trong C++ luôn chia hết"], ans: 0, explain: "Tính chất số học cơ bản: Tích của i số tự nhiên liên tiếp luôn chia hết cho i!. Do đó phép chia nguyên `/ i` luôn chính xác 100%." },
+                    { q: "Nếu viết `res *= (n - i + 1) / i;` (có dấu ngoặc ở `(n - i + 1) / i`), chương trình sẽ bị lỗi gì?", options: ["Sai kết quả (WA) vì `(n - i + 1) / i` thực hiện phép chia nguyên trước nên bị mất phần dư!", "Vẫn chạy đúng hoàn toàn", "Bị lỗi biên dịch", "Bị tràn số"], ans: 0, explain: "Toán tử `*=` sẽ tính toàn bộ biểu thức vế phải trước: `(n - i + 1) / i` sẽ chia nguyên làm mất phần dư trước khi nhân với `res`!" },
+                    { q: "Dòng `if (K > n - K) K = n - K;` dựa trên tính chất nào của tổ hợp?", options: ["C(n, K) = C(n, n - K)", "C(n, K) = C(n - 1, K) + C(n - 1, K - 1)", "C(n, 0) = 1", "C(n, 1) = n"], ans: 0, explain: "Ví dụ tính C(20, 18) sẽ rút gọn thành C(20, 2), giảm từ 18 vòng lặp xuống chỉ còn 2 vòng lặp và tránh tràn số tối đa." },
+                    { q: "Với Input `n = 5, K = 0`, giá trị hàm `nCr(5, 0)` trả về là bao nhiêu?", options: ["1 (tương ứng xâu 00000)", "0", "5", "32"], ans: 0, explain: "Khi K = 0, vòng lặp `for (int i = 1; i <= 0; i++)` không chạy, hàm trả về `res = 1` (xâu toàn bit 0)." },
+                    { q: "Nếu đề bài hỏi: 'Đếm số xâu nhị phân độ dài n có NHIỀU NHẤT K bit 1', công thức tính là gì?", options: ["Tổng C(n, i) với i chạy từ 0 đến K", "C(n, K)", "2^n - C(n, K)", "n * K"], ans: 0, explain: "Nhiều nhất K bit 1 nghĩa là số bit 1 có thể là 0, 1, 2, ..., hoặc K. Cộng tất cả các trường hợp đó lại." },
+                    { q: "Với Input `n = 6, K = 3`, kết quả của bài TRR1_2011 là:", options: ["20", "15", "64", "18"], ans: 0, explain: "C(6, 3) = (6 × 5 × 4) / (1 × 2 × 3) = 20." },
+                    { q: "Nếu giải bài này bằng cách sinh toàn bộ `2^n` xâu nhị phân rồi đếm xâu có K bit 1, với `n = 20` thì số lần lặp là bao nhiêu?", options: ["2^20 = 1,048,576 (vẫn chạy qua 1 giây nhưng chậm hơn công thức C(n,K) hàng vạn lần)", "20 lần", "400 lần", "2^20 = 10^12 (bị TLE)"], ans: 0, explain: "2^20 ≈ 10^6, chạy duyệt vẫn qua nhưng dùng công thức C(n, K) chỉ mất tối đa 10 phép tính (O(n)) và chạy được tới n = 60." },
+                    { q: "Trong C++, từ khóa `return res;` trong hàm `long long nCr(...)` có tác dụng gì?", options: ["Kết thúc hàm `nCr` và gửi giá trị của biến `res` về nơi đã gọi hàm", "In biến `res` ra màn hình", "Xóa biến `res` khỏi bộ nhớ", "Kết thúc toàn bộ chương trình"], ans: 0, explain: "Hàm có kiểu trả về khác `void` (ở đây là `long long`) bắt buộc phải có lệnh `return` để trả kết quả về cho hàm `main()`." },
+                    { q: "Với `n = 10, K = 10`, kết quả trả về là:", options: ["1 (xâu 1111111111)", "10", "1024", "0"], ans: 0, explain: "K = 10 > 10 - 10 = 0 nên K được đổi thành 0, hàm trả về 1." },
+                    { q: "Độ phức tạp thời gian của hàm `nCr(n, K)` là bao nhiêu?", options: ["O(min(K, n - K))", "O(2^n)", "O(n^2)", "O(1)"], ans: 0, explain: "Vòng lặp chạy đúng `min(K, n - K)` bước." }
+                ]
+            },
+            {
+                code: "TRR1_2014",
+                title: "Xâu nhị phân 04",
+                statement: "Cho số nguyên dương n (1 <= n <= 20). Hãy đếm số lượng xâu nhị phân độ dài n sao cho trong xâu KHÔNG có hai ký tự 0 nào đứng cạnh nhau.",
+                inputSpec: "Một dòng duy nhất chứa số nguyên dương n (1 <= n <= 20).",
+                outputSpec: "Một số nguyên duy nhất là số lượng xâu nhị phân thỏa mãn.",
+                sampleIn: "3",
+                sampleOut: "5",
+                analysis: [
+                    "<b>Bước 1 — Thiết lập hệ thức truy hồi (Quy hoạch động cơ bản):</b> Gọi <code>F[i]</code> là số xâu nhị phân độ dài <code>i</code> không có hai số 0 kề nhau.",
+                    "<b>Bước 2 — Xét ký tự cuối cùng của xâu độ dài i:</b><br>• Nếu kết thúc bằng bit <code>1</code>: <code>i - 1</code> bit phía trước tùy ý (miễn hợp lệ) &rarr; có <code>F[i - 1]</code> xâu.<br>• Nếu kết thúc bằng bit <code>0</code>: Bit đứng ngay trước nó bắt buộc phải là <code>1</code> (để tránh <code>00</code>), nên <code>i - 2</code> bit đầu tùy ý &rarr; có <code>F[i - 2]</code> xâu.",
+                    "<b>Bước 3 — Công thức:</b> <code>F[i] = F[i - 1] + F[i - 2]</code> (Dãy Fibonacci!) với cơ sở <code>F[1] = 2</code> (\"0\", \"1\") và <code>F[2] = 3</code> (\"01\", \"10\", \"11\")."
+                ],
+                cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    
+    long long F[100]; // Khai báo mảng 1 chiều lưu kết quả từng độ dài
+    F[1] = 2;         // Độ dài 1 có 2 xâu: "0", "1"
+    F[2] = 3;         // Độ dài 2 có 3 xâu: "01", "10", "11" (loại "00")
+    
+    // Tính dần từ độ dài 3 đến n theo hệ thức truy hồi
+    for (int i = 3; i <= n; i++) {
+        F[i] = F[i - 1] + F[i - 2];
+    }
+    
+    cout << F[n] << endl;
+    return 0;
+}`,
+                deepQuiz: [
+                    { q: "Với `n = 3`, 5 xâu nhị phân hợp lệ không chứa '00' là những xâu nào?", options: ["010, 011, 101, 110, 111", "000, 001, 100, 010, 101", "010, 101, 111, 001, 100", "011, 101, 110, 111, 000"], ans: 0, explain: "Tổng có 2^3 = 8 xâu. Loại bỏ 3 xâu chứa '00' là `000`, `001`, `100`, ta còn đúng 5 xâu: `010, 011, 101, 110, 111`." },
+                    { q: "Nếu đề bài đổi thành: 'Đếm số xâu nhị phân độ dài n KHÔNG có hai ký tự 1 nào đứng cạnh nhau', kết quả so với bài TRR1_2014 sẽ như thế nào?", options: ["Hoàn toàn giống hệt nhau (vẫn là F[n] = F[n-1] + F[n-2])", "Khác hoàn toàn, bằng 2^n - F[n]", "Bằng n + 1", "Bằng 2^(n-1)"], ans: 0, explain: "Vai trò của bit 0 và bit 1 trong xâu nhị phân là đối xứng hoàn toàn. Đổi 0 thành 1 và 1 thành 0 thì số lượng xâu không đổi." },
+                    { q: "Nếu Input là `n = 1`, tại sao vòng lặp `for (int i = 3; i <= n; i++)` không gây lỗi mà vẫn in ra đúng `2`?", options: ["Vì điều kiện `3 <= 1` sai ngay từ đầu nên vòng lặp không chạy, và `F[1]` đã được gán bằng 2 trước đó", "Vì mảng F tự động lùi chỉ số", "Vì i tự giảm về 1", "Vì C++ bỏ qua lỗi mảng"], ans: 0, explain: "Ta đã gán sẵn `F[1] = 2` và `F[2] = 3` trước vòng lặp, nên khi `n = 1` hoặc `n = 2`, chương trình in thẳng `F[n]`." },
+                    { q: "Giá trị của `F[6]` trong bài toán này là bao nhiêu?", options: ["21", "13", "34", "8"], ans: 0, explain: "F[1]=2, F[2]=3, F[3]=5, F[4]=8, F[5]=13, F[6]=21." },
+                    { q: "Nếu đề bài yêu cầu: 'Đếm số xâu nhị phân độ dài n CÓ ÍT NHẤT một cặp số 0 đứng cạnh nhau', công thức tính theo `F[n]` là gì?", options: ["(1LL << n) - F[n] (tức 2^n - F[n])", "F[n] - 1", "2 * F[n]", "F[n - 1]"], ans: 0, explain: "Dùng phần bù: Lấy tổng số xâu nhị phân `2^n` trừ đi số xâu KHÔNG có cặp 00 nào (`F[n]`)." },
+                    { q: "Nếu đề bài mở rộng thành: 'Không có BA số 0 nào đứng cạnh nhau (tránh 000)', hệ thức truy hồi sẽ là gì?", options: ["F[i] = F[i-1] + F[i-2] + F[i-3]", "F[i] = F[i-1] + F[i-2]", "F[i] = 2 * F[i-1] - F[i-3]", "F[i] = F[i-1] * 3"], ans: 0, explain: "Đuôi xâu có thể là `1` (F[i-1]), `10` (F[i-2]), hoặc `100` (F[i-3]). Cộng 3 trường hợp lại ta được F[i] = F[i-1] + F[i-2] + F[i-3]." },
+                    { q: "Khai báo `long long F[100];` có kích thước 100 phần tử. Chỉ số hợp lệ của mảng `F` này chạy từ đâu đến đâu?", options: ["Từ 0 đến 99", "Từ 1 đến 100", "Từ 0 đến 100", "Từ 1 đến 99"], ans: 0, explain: "Mảng khai báo kích thước N trong C++ luôn đánh chỉ số từ `0` đến `N - 1` (ở đây là `0` đến `99`)." },
+                    { q: "Nếu `n = 50`, kiểu `long long` có chứa nổi giá trị `F[50]` không?", options: ["Có, vì F[50] ≈ 2 × 10^10, nhỏ hơn nhiều so với giới hạn 9 × 10^18 của long long", "Không, bị tràn số", "Chỉ chứa được tới n = 30", "Phải dùng double"], ans: 0, explain: "Dãy Fibonacci tăng theo cấp số nhân ~1.618^n. Kiểu `long long` chứa tốt tới khoảng `n = 90`." },
+                    { q: "Độ phức tạp thời gian của thuật toán giải bài TRR1_2014 là:", options: ["O(n)", "O(2^n)", "O(n^2)", "O(1)"], ans: 0, explain: "Chỉ mất một vòng lặp đơn chạy từ 3 đến n nên độ phức tạp tuyến tính O(n)." },
+                    { q: "Nếu Input là `n = 4`, có bao nhiêu xâu nhị phân độ dài 4 CHỨA ít nhất hai số 0 đứng cạnh nhau?", options: ["8", "16", "5", "3"], ans: 0, explain: "Tổng có 2^4 = 16 xâu. Số xâu không chứa '00' là F[4] = 8. Vậy số xâu có chứa '00' là 16 - 8 = 8." }
+                ]
+            },
+            {
+                code: "TRR1_2040",
+                title: "Xâu nhị phân 14",
+                statement: "Cho số nguyên dương n (1 <= n <= 20). Một xâu nhị phân độ dài n được gọi là xâu đối xứng (Palindrome) nếu đọc từ trái sang phải cũng giống như đọc từ phải sang trái (ví dụ: 10101, 0110). Hãy đếm số lượng xâu nhị phân đối xứng độ dài n.",
+                inputSpec: "Một dòng duy nhất chứa số nguyên dương n (1 <= n <= 20).",
+                outputSpec: "Một số nguyên duy nhất là số lượng xâu nhị phân đối xứng độ dài n.",
+                sampleIn: "5",
+                sampleOut: "8",
+                analysis: [
+                    "<b>Bước 1 — Phân tích tính đối xứng:</b> Một xâu nhị phân <code>b<sub>1</sub> b<sub>2</sub> ... b<sub>n</sub></code> đối xứng khi <code>b<sub>1</sub> = b<sub>n</sub></code>, <code>b<sub>2</sub> = b<sub>n-1</sub></code>, ...",
+                    "<b>Bước 2 — Đếm số bit tự do:</b><br>• Nếu <code>n</code> chẵn (ví dụ <code>n = 4</code>): Ta chỉ được chọn tự do <code>n / 2 = 2</code> bit đầu, 2 bit sau tự động sao chép ngược lại &rarr; có <code>2<sup>2</sup> = 4</code> xâu.<br>• Nếu <code>n</code> lẻ (ví dụ <code>n = 5</code>): Ta chọn tự do <code>(n + 1) / 2 = 3</code> bit đầu (bao gồm bit đứng chính giữa), 2 bit cuối tự động đối xứng qua bit giữa &rarr; có <code>2<sup>3</sup> = 8</code> xâu.",
+                    "<b>Bước 3 — Công thức gộp chung:</b> Trong phép chia nguyên C++, số bit tự do luôn là <code>k = (n + 1) / 2</code>. Đáp số là <code>2<sup>k</sup></code> (viết nhanh bằng phép dịch bit <code>1LL &lt;&lt; k</code>)."
+                ],
+                cppCode: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int n;
+    cin >> n;
+    
+    // Số vị trí được chọn tự do là (n + 1) / 2 (phép chia lấy nguyên)
+    int k = (n + 1) / 2;
+    
+    // Tính 2^k bằng phép dịch bit trái (1LL << k) cực kỳ chính xác, không lo sai số
+    long long ans = (1LL << k);
+    
+    cout << ans << endl;
+    return 0;
+}`,
+                deepQuiz: [
+                    { q: "Trong C++, biểu thức `(1LL << k)` có ý nghĩa toán học là gì?", options: ["Tính 2 lũy thừa k (2^k) dưới dạng số nguyên long long", "Chia 1 cho k", "So sánh 1 nhỏ hơn k", "Nhân 1 với k"], ans: 0, explain: "Toán tử `<<` là dịch bit sang trái. Dịch số `1` sang trái `k` bit chính là nhân 1 với `2^k`. Hậu tố `LL` ép số `1` thành kiểu `long long` để không bị tràn khi `k >= 31`." },
+                    { q: "Với `n = 6` và `n = 5`, giá trị của `k = (n + 1) / 2` lần lượt bằng bao nhiêu?", options: ["Đều bằng 3", "Lần lượt là 3 và 2", "Lần lượt là 4 và 3", "Đều bằng 2"], ans: 0, explain: "Với n = 6: (6 + 1) / 2 = 7 / 2 = 3 (chia nguyên). Với n = 5: (5 + 1) / 2 = 6 / 2 = 3. Do đó xâu đối xứng độ dài 5 và 6 có số lượng bằng nhau (đều là 8)!" },
+                    { q: "Liệt kê đủ 8 xâu nhị phân đối xứng độ dài `n = 5`?", options: ["00000, 00100, 01010, 01110, 10001, 10101, 11011, 11111", "00000, 11111, 10101, 01010", "00001, 10000, 01110, 10001", "Có 16 xâu tất cả"], ans: 0, explain: "3 bit đầu chạy từ 000 đến 111 (8 trường hợp), 2 bit cuối lấy đối xứng lại." },
+                    { q: "Tại sao trong bài này ta không nên dùng `pow(2, k)` mà nên dùng `(1LL << k)` hoặc vòng lặp nhân 2?", options: ["Vì hàm `pow()` trả về số thực `double`, khi `k` lớn có thể bị sai số hoặc in ra dạng khoa học `1.04858e+06`", "Vì hàm `pow()` không tính được lũy thừa cơ số 2", "Vì `pow()` chỉ dùng cho số âm", "Vì `pow()` gây lỗi chia cho 0"], ans: 0, explain: "Rất nhiều sinh viên mất điểm oan trên hệ thống chấm PTIT vì dùng `cout << pow(2, n)` khiến máy in ra `1.04858e+06` thay vì `1048576`!" },
+                    { q: "Nếu không nhớ phép dịch bit `1LL << k`, cách viết vòng lặp tính `2^k` chuẩn xác nhất là gì?", options: ["long long ans = 1; for(int i = 1; i <= k; i++) ans *= 2;", "int ans = 0; for(int i = 1; i <= k; i++) ans += 2;", "long long ans = 2; for(int i = 1; i <= k; i++) ans *= 2;", "long long ans = 1; for(int i = 1; i < k; i++) ans *= 2;"], ans: 0, explain: "Khởi tạo `ans = 1` và nhân với 2 đúng `k` lần sẽ cho ra `2^k`." },
+                    { q: "Nếu đề bài đổi thành: 'Đếm số xâu TỨ PHÂN (gồm các ký tự 0, 1, 2, 3) đối xứng độ dài n', công thức đáp án là gì?", options: ["4^((n + 1) / 2)", "2^((n + 1) / 2)", "4^n", "4 * (n + 1) / 2"], ans: 0, explain: "Mỗi vị trí tự do trong `(n + 1) / 2` vị trí đầu có 4 cách chọn ký tự, nên tổng số xâu là 4^k." },
+                    { q: "Với Input `n = 1`, chương trình TRR1_2040 in ra bao nhiêu?", options: ["2 (gồm xâu \"0\" và \"1\")", "1", "0", "4"], ans: 0, explain: "k = (1 + 1) / 2 = 1 => 2^1 = 2. Xâu độ dài 1 đọc xuôi hay ngược đều như nhau." },
+                    { q: "Nếu viết `(1 << k)` mà thiếu chữ `LL` phía sau số `1`, chương trình sẽ bị tràn số khi `k` bằng bao nhiêu?", options: ["k >= 31 (tức n >= 61)", "k >= 10", "k >= 5", "Không bao giờ tràn số"], ans: 0, explain: "Số `1` mặc định là kiểu `int` 32-bit có dấu, chỉ dịch trái được tối đa 30 bit. Từ `k = 31` trở đi sẽ bị tràn thành số âm." },
+                    { q: "Có bao nhiêu xâu nhị phân đối xứng độ dài 8 bắt đầu bằng bit `1`?", options: ["8", "16", "4", "32"], ans: 0, explain: "Bit đầu tiên cố định là 1 (thì bit cuối cùng cũng tự động là 1). Chỉ còn 3 vị trí tự do (vị trí 2, 3, 4) nên có 2^3 = 8 xâu." },
+                    { q: "Độ phức tạp thời gian của đoạn code TRR1_2040 là:", options: ["O(1)", "O(n)", "O(2^n)", "O(log n)"], ans: 0, explain: "Chỉ thực hiện phép cộng, chia và dịch bit trong thời gian hằng số O(1)." }
+                ]
+            }
+        ]
+    };
+
+    // =========================================================================
+    // PLACEHOLDER CHO CHƯƠNG 3, 4, 5 (SẼ NẠP Ở BƯỚC 2 & BƯỚC 3)
+    // =========================================================================
+    let CH3_DATA = {
+        id: 3, day: 2,
+        title: "Chương 3 — Thuật toán Sinh & Quay lui (9 bài)",
+        subtitle: "Sinh hoán vị, tổ hợp, xâu nhị phân thuận/ngược & Quay lui có điều kiện",
+        theory: `<div class="p-6 bg-amber-50 border border-amber-200 rounded-2xl text-sm text-amber-900 space-y-2">
+            <h3 class="font-bold text-base">⏳ Dữ liệu Chương 3 đang chờ nạp từ Bước 2!</h3>
+            <p>Bạn hãy copy <b>Prompt Bước 2</b> và gửi cho AI để nhận trọn bộ Lý thuyết + 30 Trắc nghiệm Chương 3 + 9 bài code (TRR1_3006 đến TRR1_3027) kèm 90 câu hỏi hiểu sâu, sau đó bấm nút <b>"📥 Nạp Dữ Liệu Chương 3, 4, 5"</b> ở thanh bên trái để cập nhật ngay vào web.</p>
+        </div>`,
+        mcqs: [],
+        problems: []
+    };
+
+    let CH4_DATA = {
+        id: 4, day: 3,
+        title: "Chương 4 — Bài toán Tối ưu & Nhánh cận (6 bài)",
+        subtitle: "Bài toán cái túi 01, Phân việc 01→04 & Người du lịch 02",
+        theory: `<div class="p-6 bg-amber-50 border border-amber-200 rounded-2xl text-sm text-amber-900 space-y-2">
+            <h3 class="font-bold text-base">⏳ Dữ liệu Chương 4 đang chờ nạp từ Bước 3!</h3>
+            <p>Bạn hãy chạy <b>Prompt Bước 3</b> để nhận trọn bộ nội dung Chương 4 (6 bài tối ưu & nhánh cận) và bấm nút <b>"📥 Nạp Dữ Liệu Chương 3, 4, 5"</b> để tích hợp vào đây.</p>
+        </div>`,
+        mcqs: [],
+        problems: []
+    };
+
+    let CH5_DATA = {
+        id: 5, day: 3,
+        title: "Chương 5 — Tổng hợp & Chọn cấu hình nâng cao (4 bài)",
+        subtitle: "TRR1_5001 (Các quả cầu), TRR1_5005, TRR1_5021, TRR1_5022",
+        theory: `<div class="p-6 bg-amber-50 border border-amber-200 rounded-2xl text-sm text-amber-900 space-y-2">
+            <h3 class="font-bold text-base">⏳ Dữ liệu Chương 5 đang chờ nạp từ Bước 3!</h3>
+            <p>Bạn hãy chạy <b>Prompt Bước 3</b> để nhận trọn bộ nội dung Chương 5 (4 bài tổng hợp nâng cao) và bấm nút <b>"📥 Nạp Dữ Liệu Chương 3, 4, 5"</b> để hoàn thiện 100% kho bài.</p>
+        </div>`,
+        mcqs: [],
+        problems: []
+    };
+
+    // =========================================================================
+    // QUẢN LÝ TRẠNG THÁI & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = "PTIT_TRR1_PROGRESS_V1";
+    const EXTRA_DATA_KEY = "PTIT_TRR1_EXTRA_CHAPTERS_V1";
+
+    let appState = {
+        currentChapter: 1,
+        currentSubTab: 'theory',
+        completedProblems: {}, // { "TRR1_1009": true }
+        answeredMcqs: {},      // { "ch1_0": { selected: 0, correct: true } }
+    };
+
+    function loadState() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                appState = { ...appState, ...JSON.parse(saved) };
+            }
+            const extra = localStorage.getItem(EXTRA_DATA_KEY);
+            if (extra) {
+                const parsed = JSON.parse(extra);
+                if (parsed.ch3) CH3_DATA = parsed.ch3;
+                if (parsed.ch4) CH4_DATA = parsed.ch4;
+                if (parsed.ch5) CH5_DATA = parsed.ch5;
+            }
+        } catch (e) {
+            console.error("Lỗi đọc localStorage:", e);
+        }
+    }
+
+    function saveState() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            updateGlobalStats();
+        } catch (e) {
+            console.error("Lỗi lưu localStorage:", e);
+        }
+    }
+
+    function getAllChapters() {
+        return { 1: CH1_DATA, 2: CH2_DATA, 3: CH3_DATA, 4: CH4_DATA, 5: CH5_DATA };
+    }
+
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => {
+            t.classList.add('translate-y-20', 'opacity-0');
+        }, 2600);
+    }
+
+    // =========================================================================
+    // CẬP NHẬT THỐNG KÊ TIẾN ĐỘ TỔNG
+    // =========================================================================
+    function updateGlobalStats() {
+        const chapters = getAllChapters();
+        const totalTargetProblems = 30;
+        const doneCount = Object.values(appState.completedProblems).filter(Boolean).length;
+        const pct = Math.round((doneCount / totalTargetProblems) * 100);
+
+        document.getElementById('global-code-bar').style.width = `${pct}%`;
+        document.getElementById('global-code-text').textContent = `${doneCount}/30 (${pct}%)`;
+
+        const correctMcqCount = Object.values(appState.answeredMcqs).filter(x => x && x.correct).length;
+        document.getElementById('global-quiz-text').textContent = `${correctMcqCount} câu đúng`;
+
+        // Cập nhật huy hiệu từng chương
+        const targetPerCh = { 1: 5, 2: 6, 3: 9, 4: 6, 5: 4 };
+        for (let cid = 1; cid <= 5; cid++) {
+            const ch = chapters[cid];
+            const chDone = (ch.problems || []).filter(p => appState.completedProblems[p.code]).length;
+            const badge = document.getElementById(`badge-ch-${cid}`);
+            if (badge) badge.textContent = `${chDone}/${targetPerCh[cid]}`;
+        }
+
+        if (CH3_DATA.problems && CH3_DATA.problems.length > 0) {
+            const s2 = document.getElementById('status-day-2');
+            s2.textContent = "Đã nạp đủ";
+            s2.className = "text-[11px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full";
+        }
+        if (CH4_DATA.problems && CH4_DATA.problems.length > 0) {
+            const s3 = document.getElementById('status-day-3');
+            s3.textContent = "Đã nạp đủ";
+            s3.className = "text-[11px] bg-emerald-100 text-emerald-800 font-semibold px-2 py-0.5 rounded-full";
+        }
+    }
+
+    // =========================================================================
+    // ĐIỀU HƯỚNG CHƯƠNG & HIỂN THỊ NỘI DUNG
+    // =========================================================================
+    function selectChapter(chId) {
+        appState.currentChapter = chId;
+        saveState();
+
+        // Cập nhật trạng thái active trên sidebar
+        for (let i = 1; i <= 5; i++) {
+            const btn = document.getElementById(`nav-ch-${i}`);
+            if (!btn) continue;
+            if (i === chId) {
+                btn.className = "w-full text-left p-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between bg-red-600 text-white shadow-sm cursor-pointer";
+            } else {
+                btn.className = "w-full text-left p-2.5 rounded-xl text-xs font-semibold transition flex items-center justify-between bg-white hover:bg-red-50 text-slate-700 border border-slate-200 cursor-pointer";
+            }
+        }
+        renderChapter();
+    }
+
+    function switchSubTab(tabName) {
+        appState.currentSubTab = tabName;
+        saveState();
+
+        ['theory', 'quiz', 'problems'].forEach(t => {
+            const btn = document.getElementById(`tab-btn-${t}`);
+            if (t === tabName) {
+                btn.className = "px-5 py-3.5 text-sm whitespace-nowrap tab-active transition cursor-pointer";
+            } else {
+                btn.className = "px-5 py-3.5 text-sm whitespace-nowrap text-slate-600 hover:text-slate-900 transition cursor-pointer";
+            }
+        });
+        renderChapterContent();
+    }
+
+    function renderChapter() {
+        const ch = getAllChapters()[appState.currentChapter];
+        document.getElementById('chapter-header').innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-red-100 text-red-700 mb-1.5">
+                        Lịch học: Ngày ${ch.day}
+                    </span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${ch.title}</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">${ch.subtitle}</p>
+                </div>
+            </div>
+        `;
+        document.getElementById('tab-quiz-count').textContent = ch.mcqs ? ch.mcqs.length : 0;
+        document.getElementById('tab-prob-count').textContent = ch.problems ? ch.problems.length : 0;
+        renderChapterContent();
+    }
+
+    function renderChapterContent() {
+        const ch = getAllChapters()[appState.currentChapter];
+        const container = document.getElementById('chapter-content');
+
+        if (appState.currentSubTab === 'theory') {
+            container.innerHTML = ch.theory;
+            return;
+        }
+
+        if (appState.currentSubTab === 'quiz') {
+            if (!ch.mcqs || ch.mcqs.length === 0) {
+                container.innerHTML = ch.theory;
+                return;
+            }
+            container.innerHTML = `
+                <div class="space-y-5">
+                    <div class="bg-slate-100 p-4 rounded-xl flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-800">Ngân hàng ${ch.mcqs.length} câu trắc nghiệm lý thuyết & vận dụng Chương ${ch.id}</h3>
+                            <p class="text-xs text-slate-500">Bấm trực tiếp vào đáp án để chấm điểm và xem lời giải chi tiết từng bước.</p>
+                        </div>
+                        <button onclick="resetChapterMcq(${ch.id})" class="text-xs font-semibold text-red-600 hover:underline cursor-pointer">Làm lại trắc nghiệm chương này</button>
+                    </div>
+                    <div class="space-y-4">
+                        ${ch.mcqs.map((item, idx) => renderMcqCard(item, `ch${ch.id}_${idx}`, idx + 1)).join('')}
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        if (appState.currentSubTab === 'problems') {
+            if (!ch.problems || ch.problems.length === 0) {
+                container.innerHTML = ch.theory;
+                return;
+            }
+            container.innerHTML = `
+                <div class="space-y-8">
+                    ${ch.problems.map((prob, pIdx) => renderProblemCard(prob, pIdx + 1)).join('')}
+                </div>
+            `;
+        }
+    }
+
+    function renderMcqCard(item, uniqueKey, displayNum) {
+        const saved = appState.answeredMcqs[uniqueKey];
+        const letters = ['A', 'B', 'C', 'D'];
+
+        return `
+            <div id="card-${uniqueKey}" class="border border-slate-200 rounded-2xl p-4 sm:p-5 bg-white shadow-2xs transition">
+                <div class="flex items-start gap-2.5 mb-3">
+                    <span class="shrink-0 bg-slate-800 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Câu ${displayNum}</span>
+                    <div class="text-sm font-semibold text-slate-800 whitespace-pre-line leading-relaxed">${escapeHtml(item.q)}</div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    ${item.options.map((opt, oIdx) => {
+                        let btnClass = "border-slate-200 bg-slate-50/70 hover:bg-slate-100 text-slate-700";
+                        if (saved !== undefined) {
+                            if (oIdx === item.ans) {
+                                btnClass = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold ring-1 ring-emerald-500";
+                            } else if (oIdx === saved.selected && !saved.correct) {
+                                btnClass = "border-red-500 bg-red-50 text-red-900 font-semibold";
+                            } else {
+                                btnClass = "border-slate-200 bg-white text-slate-400 opacity-75";
+                            }
+                        }
+                        return `
+                            <button onclick="answerMcq('${uniqueKey}', ${oIdx}, ${item.ans})" class="text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 cursor-pointer ${btnClass}">
+                                <span class="font-extrabold shrink-0">${letters[oIdx]}.</span>
+                                <span class="leading-snug">${escapeHtml(opt)}</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+                <div id="exp-${uniqueKey}" class="${saved !== undefined ? '' : 'hidden'} mt-3.5 p-3.5 rounded-xl text-xs leading-relaxed ${saved && saved.correct ? 'bg-emerald-50/80 border border-emerald-200 text-emerald-950' : 'bg-amber-50/90 border border-amber-200 text-amber-950'}">
+                    <span class="font-extrabold block mb-1">${saved && saved.correct ? '✅ Chính xác!' : '💡 Giải thích chi tiết:'}</span>
+                    ${escapeHtml(item.explain)}
+                </div>
+            </div>
+        `;
+    }
+
+    function answerMcq(uniqueKey, selectedIdx, correctIdx) {
+        const isCorrect = (selectedIdx === correctIdx);
+        appState.answeredMcqs[uniqueKey] = { selected: selectedIdx, correct: isCorrect };
+        saveState();
+        renderChapterContent();
+    }
+
+    function resetChapterMcq(chId) {
+        Object.keys(appState.answeredMcqs).forEach(k => {
+            if (k.startsWith(`ch${chId}_`)) delete appState.answeredMcqs[k];
+        });
+        saveState();
+        renderChapterContent();
+        showToast(`Đã làm mới trắc nghiệm Chương ${chId}`);
+    }
+
+    function renderProblemCard(prob, index) {
+        const isDone = !!appState.completedProblems[prob.code];
+        return `
+            <article class="border-2 ${isDone ? 'border-emerald-400 bg-emerald-50/10' : 'border-slate-200 bg-white'} rounded-2xl overflow-hidden shadow-sm">
+                <!-- Problem Header -->
+                <div class="bg-slate-900 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-red-600 text-white font-mono font-extrabold text-xs px-3 py-1.5 rounded-lg">${prob.code}</span>
+                        <h3 class="font-extrabold text-base sm:text-lg">${prob.title}</h3>
+                    </div>
+                    <button onclick="toggleProblemDone('${prob.code}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${isDone ? 'bg-emerald-500 text-white' : 'bg-white/15 hover:bg-white/25 text-white'}">
+                        ${isDone ? '✅ Đã Hoàn Thành Bài Này' : '⬜ Đánh Dấu Đã Hiểu Bài'}
+                    </button>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <!-- Đề bài -->
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-sm text-red-700 uppercase tracking-wide">1. Đề bài chuẩn đề cương PTIT</h4>
+                        <p class="text-sm text-slate-800 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">${prob.statement}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <span class="font-bold text-slate-700 block mb-1">Dữ liệu vào (Input):</span>
+                                <p class="text-slate-600 whitespace-pre-line">${prob.inputSpec}</p>
+                            </div>
+                            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                <span class="font-bold text-slate-700 block mb-1">Kết quả ra (Output):</span>
+                                <p class="text-slate-600 whitespace-pre-line">${prob.outputSpec}</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs font-mono">
+                            <div class="bg-slate-900 text-emerald-300 p-3 rounded-xl">
+                                <span class="text-[10px] text-slate-400 block uppercase mb-1">Ví dụ Input</span>
+                                <pre>${prob.sampleIn}</pre>
+                            </div>
+                            <div class="bg-slate-900 text-amber-300 p-3 rounded-xl">
+                                <span class="text-[10px] text-slate-400 block uppercase mb-1">Ví dụ Output</span>
+                                <pre>${prob.sampleOut}</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phân tích tư duy -->
+                    <div class="space-y-2">
+                        <h4 class="font-bold text-sm text-blue-800 uppercase tracking-wide">2. Hướng dẫn tư duy từng bước (Cho người mất gốc)</h4>
+                        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-2 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                            ${prob.analysis.map(step => `<p>• ${step}</p>`).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Code mẫu C++ (Ẩn mặc định) -->
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="font-bold text-sm text-emerald-800 uppercase tracking-wide">3. Code mẫu C++ chuẩn thi (Chú thích từng dòng)</h4>
+                            <div class="flex gap-2">
+                                <button onclick="toggleCodeBlock('code-${prob.code}')" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition cursor-pointer">
+                                    👁️ Ẩn / Hiện Code C++
+                                </button>
+                                <button onclick="copyCodeText('raw-${prob.code}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer">
+                                    📋 Copy Code
+                                </button>
+                            </div>
+                        </div>
+                        <div id="code-${prob.code}" class="hidden">
+                            <pre id="raw-${prob.code}" class="bg-slate-950 text-slate-100 p-4 rounded-xl text-xs overflow-x-auto leading-relaxed border border-slate-800"><code>${escapeHtml(prob.cppCode)}</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- 10 Câu trắc nghiệm hiểu sâu bài -->
+                    <div class="pt-4 border-t border-slate-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-sm text-purple-800 uppercase tracking-wide">
+                                🧠 4. Trắc nghiệm hiểu sâu bản chất bài ${prob.code} (${prob.deepQuiz.length} câu)
+                            </h4>
+                            <span class="text-[11px] text-slate-500">Hỏi xoáy điều kiện biên & biến chạy</span>
+                        </div>
+                        <div class="space-y-3">
+                            ${prob.deepQuiz.map((dq, qIdx) => renderMcqCard(dq, `prob_${prob.code}_${qIdx}`, qIdx + 1)).join('')}
+                        </div>
+                    </div>
+                </div>
+            </article>
+        `;
+    }
+
+    function toggleProblemDone(code) {
+        appState.completedProblems[code] = !appState.completedProblems[code];
+        saveState();
+        renderChapterContent();
+        if (appState.completedProblems[code]) {
+            showToast(`🎉 Tuyệt vời! Đã hoàn thành bài ${code}`);
+        }
+    }
+
+    function toggleCodeBlock(elemId) {
+        const el = document.getElementById(elemId);
+        if (el) el.classList.toggle('hidden');
+    }
+
+    function copyCodeText(elemId) {
+        const el = document.getElementById(elemId);
+        if (!el) return;
+        const text = el.innerText;
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast("✅ Đã copy code C++ vào bộ nhớ tạm!");
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // POMODORO TIMER
+    // =========================================================================
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+
+    function updatePomoDisplay() {
+        const m = Math.floor(pomoSeconds / 60).toString().padStart(2, '0');
+        const s = (pomoSeconds % 60).toString().padStart(2, '0');
+        document.getElementById('pomo-display').textContent = `${m}:${s}`;
+    }
+
+    function startPomodoro() {
+        if (pomoInterval) return;
+        pomoInterval = setInterval(() => {
+            if (pomoSeconds > 0) {
+                pomoSeconds--;
+                updatePomoDisplay();
+            } else {
+                clearInterval(pomoInterval);
+                pomoInterval = null;
+                showToast("⏰ Hết giờ phiên học! Hãy nghỉ ngơi 5 phút nhé.");
+            }
+        }, 1000);
+    }
+
+    function pausePomodoro() {
+        clearInterval(pomoInterval);
+        pomoInterval = null;
+    }
+
+    function resetPomodoro() {
+        pausePomodoro();
+        pomoSeconds = 25 * 60;
+        document.getElementById('pomo-mode-badge').textContent = "Học 25p";
+        updatePomoDisplay();
+    }
+
+    function setPomodoroMode(mode) {
+        pausePomodoro();
+        if (mode === 'study') {
+            pomoSeconds = 25 * 60;
+            document.getElementById('pomo-mode-badge').textContent = "Học 25p";
+            document.getElementById('pomo-mode-badge').className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-red-100 text-red-700";
+        } else {
+            pomoSeconds = 5 * 60;
+            document.getElementById('pomo-mode-badge').textContent = "Nghỉ 5p";
+            document.getElementById('pomo-mode-badge').className = "text-[11px] font-semibold px-2 py-0.5 rounded-full bg-teal-100 text-teal-700";
+        }
+        updatePomoDisplay();
+    }
+
+    // =========================================================================
+    // CHẾ ĐỘ THI THỬ TỔNG HỢP (30 TRẮC NGHIỆM + 3 BÀI CODE)
+    // =========================================================================
+    let examTimerInterval = null;
+    let examSecondsLeft = 60 * 60;
+    let currentExamMcqs = [];
+    let currentExamProbs = [];
+    let examUserAnswers = {};
+    let examSubmitted = false;
+
+    function openMockExamModal() {
+        document.getElementById('mock-exam-modal').classList.remove('hidden');
+        generateMockExam();
+    }
+
+    function closeMockExamModal() {
+        document.getElementById('mock-exam-modal').classList.add('hidden');
+        clearInterval(examTimerInterval);
+    }
+
+    function generateMockExam() {
+        clearInterval(examTimerInterval);
+        examSecondsLeft = 60 * 60;
+        examUserAnswers = {};
+        examSubmitted = false;
+        document.getElementById('btn-submit-exam').disabled = false;
+        document.getElementById('btn-submit-exam').classList.remove('opacity-50');
+        document.getElementById('exam-status-text').textContent = "Hãy chọn đáp án cho tất cả câu hỏi trước khi nộp bài.";
+
+        const chapters = Object.values(getAllChapters());
+        let allMcqs = [];
+        let allProbs = [];
+
+        chapters.forEach(ch => {
+            if (ch.mcqs) allMcqs.push(...ch.mcqs);
+            if (ch.problems) {
+                allProbs.push(...ch.problems);
+                ch.problems.forEach(p => {
+                    if (p.deepQuiz) allMcqs.push(...p.deepQuiz);
+                });
+            }
+        });
+
+        // Shuffle & pick 30 MCQs + 3 Problems
+        currentExamMcqs = shuffleArray([...allMcqs]).slice(0, 30);
+        currentExamProbs = shuffleArray([...allProbs]).slice(0, 3);
+
+        renderMockExam();
+
+        examTimerInterval = setInterval(() => {
+            if (examSecondsLeft > 0) {
+                examSecondsLeft--;
+                const m = Math.floor(examSecondsLeft / 60).toString().padStart(2, '0');
+                const s = (examSecondsLeft % 60).toString().padStart(2, '0');
+                document.getElementById('exam-timer').textContent = `${m}:${s}`;
+            } else {
+                submitMockExam();
+            }
+        }, 1000);
+    }
+
+    function renderMockExam() {
+        const body = document.getElementById('mock-exam-body');
+        const letters = ['A', 'B', 'C', 'D'];
+
+        let html = `
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-blue-900">
+                <b>Phần I: Trắc nghiệm khách quan (30 câu - mỗi câu 0.2 điểm = 6.0 điểm).</b><br>
+                <b>Phần II: Thực hành lập trình C++ (3 bài code - 4.0 điểm).</b> Tự giải trên giấy hoặc IDE rồi đối chiếu đáp án bên dưới.
+            </div>
+            <div class="space-y-4">
+                <h3 class="font-extrabold text-base text-slate-800 border-b pb-2">PHẦN I: 30 CÂU TRẮC NGHIỆM</h3>
+        `;
+
+        currentExamMcqs.forEach((item, idx) => {
+            const chosen = examUserAnswers[idx];
+            html += `
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+                    <div class="text-xs sm:text-sm font-semibold text-slate-800 whitespace-pre-line">
+                        <span class="text-red-600 font-extrabold">Câu ${idx + 1}:</span> ${escapeHtml(item.q)}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        ${item.options.map((opt, oIdx) => {
+                            let cls = "border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700";
+                            if (!examSubmitted && chosen === oIdx) {
+                                cls = "border-blue-600 bg-blue-50 text-blue-900 font-bold ring-1 ring-blue-600";
+                            } else if (examSubmitted) {
+                                if (oIdx === item.ans) cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold";
+                                else if (oIdx === chosen) cls = "border-red-500 bg-red-50 text-red-900";
+                            }
+                            return `
+                                <button onclick="selectExamAnswer(${idx}, ${oIdx})" class="text-left p-2.5 rounded-lg border text-xs transition cursor-pointer ${cls}">
+                                    <b>${letters[oIdx]}.</b> ${escapeHtml(opt)}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                    ${examSubmitted ? `<div class="p-3 rounded-lg bg-slate-100 text-xs text-slate-700"><b>Giải thích:</b> ${escapeHtml(item.explain)}</div>` : ''}
+                </div>
+            `;
+        });
+
+        html += `</div><div class="space-y-4 pt-4"><h3 class="font-extrabold text-base text-slate-800 border-b pb-2">PHẦN II: 3 BÀI CODE TỰ LUẬN</h3>`;
+
+        currentExamProbs.forEach((prob, pIdx) => {
+            html += `
+                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-sm text-red-700">Bài ${pIdx + 1}: [${prob.code}] ${prob.title}</span>
+                        <button onclick="toggleCodeBlock('exam-sol-${pIdx}')" class="text-xs font-bold text-indigo-600 hover:underline cursor-pointer">Xem hướng dẫn & Code mẫu</button>
+                    </div>
+                    <p class="text-xs text-slate-700">${prob.statement}</p>
+                    <div class="text-[11px] font-mono bg-slate-100 p-2 rounded">Input: ${prob.sampleIn.replace(/\n/g, ' | ')} &rarr; Output: ${prob.sampleOut.replace(/\n/g, ' | ')}</div>
+                    <div id="exam-sol-${pIdx}" class="hidden pt-2">
+                        <pre class="bg-slate-900 text-slate-100 p-3 rounded-lg text-xs overflow-x-auto"><code>${escapeHtml(prob.cppCode)}</code></pre>
+                    </div>
+                </div>
+            `;
+        });
+
+        html += `</div>`;
+        body.innerHTML = html;
+    }
+
+    function selectExamAnswer(qIdx, oIdx) {
+        if (examSubmitted) return;
+        examUserAnswers[qIdx] = oIdx;
+        renderMockExam();
+    }
+
+    function submitMockExam() {
+        examSubmitted = true;
+        clearInterval(examTimerInterval);
+        let correct = 0;
+        currentExamMcqs.forEach((item, idx) => {
+            if (examUserAnswers[idx] === item.ans) correct++;
+        });
+        const score = (correct * 0.2).toFixed(1);
+        document.getElementById('exam-status-text').innerHTML = `<span class="text-red-600 font-extrabold text-sm">Kết quả trắc nghiệm: Đúng ${correct}/30 câu (${score}/6.0 điểm)!</span>`;
+        document.getElementById('btn-submit-exam').disabled = true;
+        document.getElementById('btn-submit-exam').classList.add('opacity-50');
+        renderMockExam();
+        document.getElementById('mock-exam-body').scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // =========================================================================
+    // NẠP DỮ LIỆU CHƯƠNG 3, 4, 5 TỪ BƯỚC 2 & BƯỚC 3
+    // =========================================================================
+    function openImportModal() {
+        document.getElementById('import-modal').classList.remove('hidden');
+    }
+
+    function closeImportModal() {
+        document.getElementById('import-modal').classList.add('hidden');
+    }
+
+    function processImportData() {
+        const raw = document.getElementById('import-textarea').value.trim();
+        if (!raw) {
+            showToast("⚠️ Vui lòng dán mã dữ liệu trước khi lưu!");
+            return;
+        }
+        try {
+            // Hỗ trợ dán trực tiếp đoạn khai báo JS (CH3_DATA = ..., CH4_DATA = ..., CH5_DATA = ...)
+            const fn = new Function(`
+                let CH3_DATA = null, CH4_DATA = null, CH5_DATA = null;
+                ${raw.replace(/const\s+(CH[345]_DATA)/g, '$1').replace(/let\s+(CH[345]_DATA)/g, '$1')}
+                return { ch3: CH3_DATA, ch4: CH4_DATA, ch5: CH5_DATA };
+            `);
+            const result = fn();
+            let updated = false;
+            const existing = JSON.parse(localStorage.getItem(EXTRA_DATA_KEY) || "{}");
+
+            if (result.ch3 && result.ch3.problems) {
+                CH3_DATA = result.ch3;
+                existing.ch3 = result.ch3;
+                updated = true;
+            }
+            if (result.ch4 && result.ch4.problems) {
+                CH4_DATA = result.ch4;
+                existing.ch4 = result.ch4;
+                updated = true;
+            }
+            if (result.ch5 && result.ch5.problems) {
+                CH5_DATA = result.ch5;
+                existing.ch5 = result.ch5;
+                updated = true;
+            }
+
+            if (updated) {
+                localStorage.setItem(EXTRA_DATA_KEY, JSON.stringify(existing));
+                updateGlobalStats();
+                renderChapter();
+                closeImportModal();
+                showToast("✅ Nạp dữ liệu thành công và đã lưu vào trình duyệt!");
+            } else {
+                showToast("⚠️ Không tìm thấy biến CH3_DATA, CH4_DATA hoặc CH5_DATA hợp lệ.");
+            }
+        } catch (err) {
+            showToast("❌ Lỗi cú pháp dữ liệu: " + err.message);
+        }
+    }
+
+    function resetAllProgress() {
+        localStorage.removeItem(STORAGE_KEY);
+        appState = {
+            currentChapter: 1,
+            currentSubTab: 'theory',
+            completedProblems: {},
+            answeredMcqs: {}
+        };
+        selectChapter(1);
+        switchSubTab('theory');
+        updateGlobalStats();
+        showToast("🔄 Đã đặt lại toàn bộ tiến độ học tập!");
+    }
+
+    // =========================================================================
+    // KHỞI CHẠY ỨNG DỤNG
+    // =========================================================================
+    window.onload = function() {
+        loadState();
+        updateGlobalStats();
+        selectChapter(appState.currentChapter || 1);
+        switchSubTab(appState.currentSubTab || 'theory');
+    };
+    </script>
+</body>
+</html>
