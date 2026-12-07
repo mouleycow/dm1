@@ -220,7 +220,8 @@
     <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50">
         Thông báo
     </div>
-
+<script src="ch3_data.js"></script>
+<script src="ch4_ch5_data.js"></script>
     <script>
     // =========================================================================
     // KHO DỮ LIỆU CHƯƠNG 1: NHẬP MÔN C++ TỪ SỐ 0, TẬP HỢP & PHƯƠNG TRÌNH (ĐẦY ĐỦ)
@@ -1968,15 +1969,10 @@ int main() {
     // =========================================================================
     window.onload = function() {
         loadState();
-        if (typeof CH3_DATA !== 'undefined') APP_DATA.chapters[3] = CH3_DATA;
-        if (typeof CH4_DATA !== 'undefined') APP_DATA.chapters[4] = CH4_DATA;
-        if (typeof CH5_DATA !== 'undefined') APP_DATA.chapters[5] = CH5_DATA;
         updateGlobalStats();
         selectChapter(appState.currentChapter || 1);
         switchSubTab(appState.currentSubTab || 'theory');
     };
     </script>
-<script src="ch3_data.js"></script>
-<script src="ch4_ch5_data.js"></script>
 </body>
 </html>
